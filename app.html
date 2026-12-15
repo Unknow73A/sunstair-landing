@@ -5,8 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Démo commerce SunStair</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700;9..40,800&family=Cormorant+Garamond:wght@600&family=Jost:wght@400;600&family=Nunito:wght@400;700;900&family=Outfit:wght@400;600;800&family=Zilla+Slab:wght@700&family=Work+Sans:wght@400;700&family=Archivo:wght@800&family=Inter:wght@400;700;800&family=Caveat+Brush&family=Figtree:wght@400;700;900&family=Anton&family=Forum&family=Fraunces:wght@700&family=Bodoni+Moda:wght@700&family=Baloo+2:wght@800&family=Space+Grotesk:wght@500;700&family=Amiri:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="fonts/app.css" rel="stylesheet">
 <style>
 /* VOICE: une vraie appli de commerce, montrée en rendez-vous ; la démo se cache derrière le logo
    IDEA: la vitrine du commerce dans la poche du client, à ses couleurs
@@ -934,7 +933,7 @@ ${!x.off&&LOW(x)?`<div class="cd" style="background:#f6e3c9;color:#5a3d10;border
 /* ---------- QR code ---------- */
 let QRL=null;function lib(src,test){return new Promise((ok,ko)=>{if(test())return ok();const s=document.createElement('script');s.src=src;s.onload=()=>ok();s.onerror=()=>ko(new Error('lib'));document.head.appendChild(s)})}
 function qrSvg(text,size){if(window.qrcode){try{const q=window.qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),c=size/(n+8);let r='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`M${(x+4)*c} ${(y+4)*c}h${c}v${c}h-${c}z`;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="QR code"><rect width="${size}" height="${size}" fill="#fff"/><path d="${r}" fill="#111"/></svg>`}catch(e){}}
- if(!QRL)QRL=lib('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',()=>!!window.qrcode).then(render).catch(()=>{});return `<div style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;color:#56625b;font-size:12px">QR code…</div>`}
+ if(!QRL)QRL=lib('lib/qrcode.min.js',()=>!!window.qrcode).then(render).catch(()=>{});return `<div style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;color:#56625b;font-size:12px">QR code…</div>`}
 /* ---------- rendu ---------- */
 let ROOM=null,DL=null,SAMPLE=null;
 function navHtml(){if(U.pro)return [['cmd','Commandes','bag'],['resa','Réservations','resa'],['stock','Produits','list'],['bilan','Bilan','star']].filter(([k])=>k!=='resa'||M().resa).map(([k,l,i])=>`<button type="button" data-ptab="${k}" class="${U.proTab===k?'on':''}">${ic(i)}${l}</button>`).join('');
@@ -967,7 +966,7 @@ async function readMenu(f){if(!SAMPLE)return;const c=await readImg(f,1400);const
 /* ---------- export / import ---------- */
 $('fileJ').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d||!d.mt||!MT[d.mt]||!Array.isArray(d.items))throw 0;d.id=uid();S.demos[d.id]=d;S.cur=d.id;D=d;save();U.menu=false;go('home');toast('Démo importée : '+d.name)}).catch(()=>toast('Fichier de démo illisible'))});
 async function dl(filename,data){if(!DL){try{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},4000)}catch(e){toast('Téléchargement indisponible ici')}return}try{await DL.save({filename,data});}catch(e){toast('Téléchargement annulé')}}
-async function snap(id){await lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',()=>!!window.html2canvas);return window.html2canvas($(id),{scale:3,backgroundColor:null})}
+async function snap(id){await lib('lib/html2canvas.min.js',()=>!!window.html2canvas);return window.html2canvas($(id),{scale:3,backgroundColor:null})}
 /* ---------- liaison entre appareils ---------- */
 function addOrder(o,remote){if(D.orders.some(x=>x.id===o.id))return;D.orders.push(o);const gone=[];o.items.forEach(([id,n])=>{const x=D.items.find(i=>i.id===id);if(!x)return;x.sold=(x.sold||0)+n;if(x.stock!=null&&x.stock!==''&&LEFT(x)<=0&&!x.off){x.off=true;x.auto=true;gone.push(x.n)}});save();if(gone.length)setTimeout(()=>toast('Épuisé automatiquement : '+gone.join(', ')),1400);if(U.pro){beep();toast('Nouvelle commande : '+o.who+' · '+eur(o.total))}else if(remote){beep();toast('Nouvelle commande reçue côté commerce')}render()}
 /* ---------- événements ---------- */
@@ -1013,7 +1012,7 @@ ph.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b||b.ta
   wait(){toast('Vous êtes sur la liste d’attente : un message arrive si une table se libère')},
   share(){toast('Lien de l’appli copié pour vos amis (simulé)')},msgall(){toast('Message envoyé à 128 clients fidèles (simulé)')},
   async dlposter(){try{const c=await snap('poster');c.toBlob(bl=>dl('affiche-'+D.name.replace(/[^\w]+/g,'-').toLowerCase()+'.png',bl),'image/png')}catch(err){toast('Image impossible à créer ici')}},
-  async dlfiche(){try{const c=await snap('fiche');await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>!!(window.jspdf&&window.jspdf.jsPDF));const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});const w=190,h=w*c.height/c.width;pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',10,10,w,Math.min(h,277));dl('fiche-'+D.name.replace(/[^\w]+/g,'-').toLowerCase()+'.pdf',pdf.output('blob'))}catch(err){toast('PDF impossible à créer ici')}}
+  async dlfiche(){try{const c=await snap('fiche');await lib('lib/jspdf.umd.min.js',()=>!!(window.jspdf&&window.jspdf.jsPDF));const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});const w=190,h=w*c.height/c.width;pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',10,10,w,Math.min(h,277));dl('fiche-'+D.name.replace(/[^\w]+/g,'-').toLowerCase()+'.pdf',pdf.output('blob'))}catch(err){toast('PDF impossible à créer ici')}}
  })[a]?.()});
 ph.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){U.q=t.value;const p=t.selectionStart;render();const n=$('q');if(n){n.focus();n.setSelectionRange(p,p)}return}
  if(t.dataset.in){D[t.dataset.in]=t.value;save();return}if(t.dataset.sim){U.sim[t.dataset.sim]=+t.value;const p=t.dataset.sim;render();const n=ph.querySelector(`[data-sim="${p}"]`);n&&n.focus();return}
@@ -2870,7 +2869,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   dl('ventes-'+SHOP().replace(/[^a-z0-9]+/gi,'-')+'-'+SRV.today()+'.csv','\ufeff'+L.join('\r\n'));return}},true);
 /* QR de table (gérant, onglet Horaires) : restaurants et pizzerias */
 let TBL=null;
-const QRU='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+const QRU='lib/qrcode.min.js';
 const tblUrl=t=>location.origin+location.pathname+'?t='+t.n+'&k='+t.code;
 function tblCard(){if(TBL===null){TBL=[];asG('tables_get',{}).then(r=>{if(r&&r.ok){TBL=r.tables||[];try{pRender()}catch(e){}}})}
  return `<div class="pcd"><b>🍽 QR de table</b><p class="mu" style="margin:4px 0 8px">Le client scanne le QR de sa table et commande sur place. Chaque QR porte un code secret.</p>
@@ -3288,7 +3287,7 @@ setTimeout(function(){
 .trb .trn2{background:var(--acc);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px}.trov{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}.trov canvas{max-width:min(92vw,520px);max-height:78vh;width:auto;height:auto;background:#fff;border-radius:8px}`;document.head.appendChild(st);
  function queue(){clearTimeout(dq);dq=setTimeout(()=>{const cv=document.getElementById('trcv');if(cv)draw(cv,null).catch(()=>{})},60)}
  const _draw=draw;draw=async function(cv,d){if(!d&&fjOk()&&TR.mode==='fj')return drawF(cv,await fjData(FJ(),{st:TR.st,fmt:TR.fmt}));if(!d)d=await data(ids(),{st:TR.st,fmt:TR.fmt,t:TR.t,dates:dates()});return _draw(cv,d)};
- if(!window.qrcode&&typeof lib==='function')lib('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',()=>!!window.qrcode).then(queue).catch(()=>{});
+ if(!window.qrcode&&typeof lib==='function')lib('lib/qrcode.min.js',()=>!!window.qrcode).then(queue).catch(()=>{});
  const _pr=pRender;pRender=function(){_pr.apply(this,arguments);try{if(PR.tab==='trc'&&document.body.classList.contains('pro2'))queue()}catch(e){}};
  const pAct=()=>document.getElementById('pro2');
  document.addEventListener('change',e=>{const t=e.target,P=pAct();if(!P||!P.contains(t))return;const d=t.dataset;
@@ -3306,7 +3305,7 @@ setTimeout(function(){
   else if(d.trpdf)exp('pdf');else if(d.trimg)exp('png');else if(d.trsh)exp('share');else if(d.trpub)publish();else if(d.trstop)stop()});
  const fname=ext=>(TR.mode==='fj'&&fjOk()?'formule-':'tract-')+String(D.name||'promo').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.'+ext;
  async function exp(k){const cv=mk(10,10);await draw(cv,null);const F=FM[TR.fmt]||FM.a4;
-  if(k==='pdf'){try{if(!(window.jspdf&&window.jspdf.jsPDF)&&typeof lib==='function')await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>!!(window.jspdf&&window.jspdf.jsPDF));const [w,h]=F[3]||[F[1]*.75,F[2]*.75],pdf=new window.jspdf.jsPDF({unit:F[3]?'mm':'pt',format:[w,h],orientation:w>h?'l':'p'});pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,w,h);const bl=pdf.output('blob');if(typeof dl==='function')dl(fname('pdf'),bl);tp('PDF prêt')}catch(err){tp('PDF impossible ici : utilisez l’image')}return}
+  if(k==='pdf'){try{if(!(window.jspdf&&window.jspdf.jsPDF)&&typeof lib==='function')await lib('lib/jspdf.umd.min.js',()=>!!(window.jspdf&&window.jspdf.jsPDF));const [w,h]=F[3]||[F[1]*.75,F[2]*.75],pdf=new window.jspdf.jsPDF({unit:F[3]?'mm':'pt',format:[w,h],orientation:w>h?'l':'p'});pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,w,h);const bl=pdf.output('blob');if(typeof dl==='function')dl(fname('pdf'),bl);tp('PDF prêt')}catch(err){tp('PDF impossible ici : utilisez l’image')}return}
   cv.toBlob(async bl=>{if(!bl){tp('Image impossible à créer');return}
    if(k==='share'){try{const f=new File([bl],fname('png'),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:TR.t,text:D.name});return}}catch(err){if(err&&err.name==='AbortError')return}}
    if(typeof dl==='function')dl(fname('png'),bl);tp('Image prête')},'image/png')}

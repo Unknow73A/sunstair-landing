@@ -158,8 +158,7 @@
 <template id="dc-tpl">
 <helmet>
 <meta name="theme-color" content="#0B1A15">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600;700;800&family=Figtree:wght@400;600;700;800&family=Zilla+Slab:wght@700&family=DM+Sans:wght@400;500;700&family=Anton&family=Forum&family=Caveat+Brush&family=Fraunces:wght@700&family=Bodoni+Moda:wght@700&family=Outfit:wght@800&display=swap" rel="stylesheet">
+<link href="fonts/index.css" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF}
 a{color:#101010}a:hover{color:#5C5C5C}
@@ -2609,5 +2608,6 @@ faq: [
 <script src="lead-form.js"></script>
 <script src="barre-drag.js"></script>
 <script>SunStairBarreDrag({poignee:'.pro-deplacer',barre:'.pro-onglets',boite:'.pro-app',appliquer:function(p){try{window.__dcComp.setState({barre:p,barreMenu:false})}catch(e){}}});</script>
+<script>if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>
