@@ -1,0 +1,33 @@
+# SunStair : réglages du site (hébergement Apache, ex. o2switch)
+Options -Indexes
+RewriteEngine On
+# 1. Toujours en HTTPS et sans « www »
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://sunstair.fr%{REQUEST_URI} [L,R=301]
+# 2. sunstair.com (et www) renvoie vers sunstair.fr
+RewriteCond %{HTTP_HOST} sunstair\.com$ [NC]
+RewriteRule ^ https://sunstair.fr%{REQUEST_URI} [L,R=301]
+# 3. Sécurité
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+# 4. Fichiers privés interdits
+<FilesMatch "\.(csv|log|bak|avant-plan|json)$">
+  Require all denied
+</FilesMatch>
+# 5. Pages plus rapides (cache)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html application/javascript text/css image/svg+xml
+</IfModule>

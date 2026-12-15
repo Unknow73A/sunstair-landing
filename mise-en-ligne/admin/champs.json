@@ -1,0 +1,416 @@
+{
+ "pages": [
+  {
+   "page": "index.html",
+   "sections": [
+    {
+     "id": "top",
+     "nom": "En-tête",
+     "textes": [
+      "Votre commerce, votre appli",
+      "Comment ça marche",
+      "La démo",
+      "Formules et tracts",
+      "Vos habitués",
+      "Programme pilote",
+      "Questions",
+      "Restaurant",
+      "Magasin",
+      "Être rappelé"
+     ]
+    },
+    {
+     "id": "haut",
+     "nom": "Haut de page",
+     "textes": [
+      "Pour les restaurants à emporter · Annecy, Aix-les-Bains, Chambéry",
+      "Vos clients de passage deviennent vos habitués.",
+      "Une appli de commande à votre nom, avec votre carte de fidélité. Vos clients commandent à emporter, cumulent des tampons et reviennent chez vous, pas sur une plateforme.",
+      "Réserver une place pilote",
+      "Essayer la démo",
+      "10 places pilotes, 5 dès janvier",
+      "30 jours pour tester",
+      "Sans engagement pendant l'essai",
+      "Démo de 10 min sur place"
+     ]
+    },
+    {
+     "id": "section3",
+     "nom": "Le constat",
+     "textes": [
+      "Aujourd'hui, chaque commande vous coûte quelque chose.",
+      "Environ 25 %",
+      "de commission par commande",
+      "C'est l'ordre de grandeur pris par les plateformes de livraison en France : entre 20 et 30 % selon un rapport public de l'ARPE (2025).",
+      "Voir les sources",
+      "Avec SunStair : aucune commission, un abonnement fixe.",
+      "Le téléphone sonne au coup de feu",
+      "Pendant qu'on décroche, on ne prépare pas. Et l'appel raté, c'est une commande qui part ailleurs.",
+      "Avec SunStair : les clients commandent dans l'appli, le téléphone reste libre.",
+      "Vos clients ne sont pas à vous",
+      "Sur une plateforme, le client appartient à la plateforme. Vous ne pouvez ni le prévenir, ni le fidéliser.",
+      "Avec SunStair : vos clients, leur carte de fidélité et vos messages restent à vous."
+     ]
+    },
+    {
+     "id": "comment",
+     "nom": "Comment ça marche",
+     "textes": [
+      "Trois gestes. Une appli à votre nom, ouverte d'un simple scan.",
+      "Au moment du retrait",
+      "Le client arrive, sa commande l'attend.",
+      "Pas de file au comptoir, pas de « c'était à quel nom ? ». Vous appuyez sur « Prête », le client est prévenu et passe à l'heure qu'il a choisie."
+     ]
+    },
+    {
+     "id": "buzzer",
+     "nom": "Buzzer de cuisine",
+     "textes": [
+      "Nouveau · Buzzer de cuisine",
+      "Un appui, et le client est prévenu.",
+      "Les mains dans la pâte ? Un gros bouton près du four suffit pour annoncer qu'une commande est prête, sans toucher la tablette.",
+      "Vos mains restent au travail",
+      "Plus besoin d'aller jusqu'à l'écran avec les mains pleines de farine.",
+      "La plus urgente sort d'abord",
+      "L'écran affiche quelle commande sortir, selon l'heure de retrait et l'attente sur place.",
+      "Des clients prévenus à temps",
+      "Une alerte 5 minutes avant un retrait, et un bouton « Retard » qui prévient tout le monde.",
+      "1 appui",
+      "Commande prête. Le client est prévenu 5 s après.",
+      "2 appuis",
+      "On passe à la commande suivante.",
+      "Appui long",
+      "Annule, pendant les 5 secondes.",
+      "En test chez nos premiers restaurants",
+      "Kit à 69 €, offert aux restaurants pilotes",
+      ": bouton connecté et boîtier Wi-Fi. Résiste aux éclaboussures et aux chocs (IP54) ; à garder à l'abri des jets d'eau.",
+      "Essayer le buzzer dans la démo",
+      "Sans matériel : un buzzer d'essai s'affiche à l'écran.",
+      "Prochain appui sur le buzzer",
+      "Léa",
+      "2 Margherita · retrait 19:30",
+      "Thomas · retrait dans 4 min",
+      "bientôt",
+      "Inès · sur place",
+      "19:38",
+      "« Commande de Léa prête »",
+      "Prêt",
+      "Bouton connecté, posé près du four"
+     ]
+    },
+    {
+     "id": "tracts",
+     "nom": "Tracts",
+     "textes": [
+      "Tractéo, inclus",
+      "Votre formule du jour en tract, en une minute.",
+      "Menu du midi, pizza du moment, offre du mardi : vous écrivez les plats et le prix, Tractéo fait le tract à vos couleurs, avec le QR code de votre appli. La même formule devient commandable dans l'appli.",
+      "1. Choisissez une formule",
+      "2. Choisissez le format",
+      "3. Publiez",
+      "Voir dans l'appli ↑",
+      "Le même tract sort en PDF à imprimer, en image pour WhatsApp, Facebook et Instagram, et en bloc sur l'accueil de votre appli.",
+      "COMMANDEZ SUR NOTRE APPLI",
+      "Scannez le code pour commander à emporter"
+     ]
+    },
+    {
+     "id": "habitues",
+     "nom": "Habitués",
+     "textes": [
+      "Faire venir vos habitués",
+      "Une appli ne sert que si vos clients l'ont. On s'en occupe avec vous.",
+      "Une plateforme vous apporte des commandes. Votre appli, elle, fait revenir les clients que vous avez déjà. Pendant le pilote, on met en place ces quatre leviers ensemble."
+     ]
+    },
+    {
+     "id": "fidelite",
+     "nom": "Fidélité",
+     "textes": [
+      "Fidélité",
+      "Une carte de fidélité qui fait revenir vos clients chez vous.",
+      "Ma carte",
+      "Pizzeria du Lac",
+      "7 sur 10 · encore 3 commandes avant votre pizza offerte",
+      "Recommander comme la dernière fois"
+     ]
+    },
+    {
+     "id": "pourqui",
+     "nom": "Pour qui",
+     "textes": [
+      "Pour qui",
+      "Les restaurants qui font de l'emporter.",
+      "Pizzerias, burgers, snacks, cuisines du monde. En priorité ceux qui sont déjà sur Uber Eats ou Deliveroo et veulent récupérer une partie de leurs commandes en direct.",
+      "Un créateur d'applis local, qui se déplace",
+      "Je travaille seul, entre Annecy, Aix-les-Bains et Chambéry. Je viens chez vous, je règle l'appli avec vous, et c'est moi que vous appelez s'il y a un souci."
+     ]
+    },
+    {
+     "id": "pilote",
+     "nom": "Programme pilote et tarifs",
+     "textes": [
+      "Le programme pilote",
+      "30 jours pour voir, avec vos vrais clients.",
+      "Dix restaurants, en deux vagues de cinq. Je mets tout en place chez vous, vous testez 30 jours, et on regarde ensemble les commandes reçues.",
+      "Ce que vous recevez",
+      "Ce que je vous demande",
+      "Ensuite, vous continuez au tarif pilote ci-dessous, ou vous arrêtez sans rien devoir.",
+      "Les tarifs pilotes",
+      "Si vous continuez après les 30 jours : la création est à moitié prix, puis l'abonnement mensuel. Aucune commission sur vos commandes.",
+      "Conseillé pour démarrer",
+      "de création",
+      "puis",
+      "par mois",
+      "Offert aux pilotes :",
+      "la mise en place pendant l'essai, et le kit buzzer de cuisine (Commande et Complet).",
+      "Sans engagement :",
+      "après l'essai, l'abonnement mensuel est majoré de 20 % (85 € ou 155 € par mois), résiliable chaque mois.",
+      "Sans frais de création :",
+      "tout au mois, 159 € (Commande) ou 259 € (Complet), avec 24 mois d'engagement.",
+      "La formule Vitrine",
+      "(carte en ligne sans commande, 990 € + 29 €/mois) reste disponible hors programme pilote : le pilote mesure des commandes, il commence donc à Commande à emporter.",
+      "Options :",
+      "paiement en ligne 149 € · module Cuisine 19 €/mois (inclus dans Complet) · Tractéo 15 €/mois · livraison 290 € + 39 €/mois · App Store 290 € · séance photo 150 € · langue en plus 90 €.",
+      "Prix hors taxes. Après l'essai : 12 mois d'engagement (ou l'option sans engagement ci-dessus), 1 mois offert si l'abonnement est payé à l'année. Prix révisés chaque année selon l'indice des prix.",
+      "Notre garantie",
+      "Pas de résultat, pas de facture.",
+      "Si votre appli reçoit moins de 30 commandes pendant les 30 jours du pilote, vous ne payez pas votre premier mois d'abonnement.",
+      "Le décompte vient de votre tableau de bord, que vous voyez comme moi. Pas de commission sur vos commandes, jamais."
+     ]
+    },
+    {
+     "id": "inscription",
+     "nom": "Inscription",
+     "textes": [
+      "Réservez une des 10 places pilotes.",
+      "Deux champs, c'est tout. Je vous rappelle sous 48 h ouvrées et je viens vous montrer l'appli, en 10 minutes.",
+      "Plus rapide : appelez ou écrivez sur WhatsApp au [VOTRE TÉLÉPHONE].",
+      "Nom du restaurant",
+      "Téléphone",
+      "Être rappelé pour une démo",
+      "Votre numéro sert seulement à vous rappeler. Il n'est ni revendu ni partagé. Vous pouvez demander sa suppression à tout moment."
+     ]
+    },
+    {
+     "id": "footer",
+     "nom": "Pied de page",
+     "textes": [
+      "SunStair · Applis de commande pour restaurants · Entreprise individuelle · SIRET [À COMPLÉTER]",
+      "[VOTRE E-MAIL] · [VOTRE TÉLÉPHONE] · Mentions légales · Confidentialité",
+      "Photos d'illustration (Pixabay, domaine public et Wikimedia Commons, voir Sources), remplacées par celles des restaurants pilotes."
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "sec": "comment",
+     "src": "/_blob/1243857352b894e378cab40fed718c07",
+     "alt": "Commande à emporter prête : sac kraft et boîtes en carton"
+    },
+    {
+     "sec": "pourqui",
+     "src": "/_blob/f0fda3ec7182603bf31ddc50991f3959",
+     "alt": "Cuisine d'un restaurant à emporter"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Mes clients doivent-ils télécharger une appli ?",
+     "r": "Non. Votre appli existe en version web, toujours en ligne : un scan du QR code l'ouvre aussitôt, sans rien installer, et on peut la garder sur l'écran d'accueil. Pour ceux qui préfèrent les stores, les liens App Store et Google Play sont en bas de la page Infos de l'appli (Google Play inclus dans Complet, App Store en option)."
+    },
+    {
+     "q": "Comment mes clients vont-ils savoir que l'appli existe ?",
+     "r": "C'est le cœur du pilote : QR code en vitrine et au comptoir, flyer dans chaque sac, fiche Google reliée, premier tampon offert. On le met en place ensemble."
+    },
+    {
+     "q": "Je dois acheter du matériel ?",
+     "r": "Une tablette au comptoir suffit, souvent celle que vous avez déjà. Le buzzer de cuisine est en option (kit à 69 €) : il est offert aux restaurants pilotes."
+    },
+    {
+     "q": "Combien ça coûte après le pilote ?",
+     "r": "Les tarifs pilotes sont affichés plus haut : la création à moitié prix, puis l'abonnement mensuel, avec 12 mois d'engagement, ou sans engagement avec un abonnement majoré de 20 %. Si vous arrêtez au bout des 30 jours d'essai, vous ne payez rien."
+    },
+    {
+     "q": "Je garde Uber Eats ou Deliveroo ?",
+     "r": "Oui, si vous le voulez. L'idée est de faire passer vos habitués en direct, pas de tout couper."
+    },
+    {
+     "q": "Et si ça ne marche pas chez moi ?",
+     "r": "Vous arrêtez au bout des 30 jours, sans rien devoir. Le bilan vous servira quand même."
+    },
+    {
+     "q": "À qui sont les données de mes clients ?",
+     "r": "À vous. Elles ne sont ni revendues ni utilisées pour autre chose que vos commandes."
+    }
+   ],
+   "titre": "Page restaurants (accueil)"
+  },
+  {
+   "page": "drive.html",
+   "sections": [
+    {
+     "id": "section1",
+     "nom": "Haut de page",
+     "textes": [
+      "Pour les supérettes, épiceries et primeurs · Annecy, Aix-les-Bains, Chambéry",
+      "Le drive de votre quartier, à votre nom.",
+      "Vos clients font leurs courses sur leur téléphone, choisissent leur créneau et passent prendre leurs sacs prêts. Pas de plateforme entre vous et eux, pas de commission sur les commandes.",
+      "Réserver une place pilote",
+      "Essayer la démo drive",
+      "Places pilotes limitées",
+      "30 jours pour tester",
+      "Sans engagement pendant l’essai"
+     ]
+    },
+    {
+     "id": "section3",
+     "nom": "Ce qui change pour vos clients",
+     "textes": [
+      "Ce qui change pour vos clients",
+      "Ils commandent quand ils veulent",
+      "Le soir sur le canapé, pour demain ou pour la semaine. Jusqu’à 6 jours à l’avance.",
+      "Ils voient ce qui reste",
+      "Chaque créneau affiche « libre », « presque plein » ou « complet ». Pas de mauvaise surprise.",
+      "Ils n’attendent pas",
+      "Garés sur une place drive, ils touchent « Je suis arrivé » et donnent son numéro. Vous apportez les sacs."
+     ]
+    },
+    {
+     "id": "section4",
+     "nom": "Comment ça marche",
+     "textes": [
+      "Comment ça marche",
+      "Quatre gestes, du panier au coffre.",
+      "Le client remplit son panier",
+      "Vos rayons, vos promos, le prix au kilo ou au litre sous chaque produit.",
+      "Il choisit son jour et son heure",
+      "Et ce qu’il préfère si un produit manque : le remplacer ou le retirer.",
+      "Vous préparez en une tournée",
+      "Tous les articles du moment, rangés par rayon : un seul passage dans le magasin.",
+      "Il arrive, vous remettez",
+      "Alerte « arrivé · place 3 », code de retrait à 4 chiffres, « Remise faite »."
+     ]
+    },
+    {
+     "id": "section5",
+     "nom": "Côté magasin",
+     "textes": [
+      "Côté magasin",
+      "Un espace drive pensé pour votre équipe.",
+      "Commandes du jour et des prochains jours, à part",
+      "Places restantes par créneau, limite réglable",
+      "Stock et réassort : un produit à 0 passe « épuisé » tout seul",
+      "Promos de la semaine et tracts à imprimer ou partager",
+      "Codes par personne : chacun voit ce qui le concerne"
+     ]
+    },
+    {
+     "id": "section6",
+     "nom": "Les formules",
+     "textes": [
+      "Les formules",
+      "Un prix fixe, pas de commission.",
+      "Drive",
+      "2 490 €",
+      "création",
+      "+ 119 € par mois",
+      "Jusqu’à 500 produits. Appli à votre nom, créneaux, « Je suis arrivé », espace drive.",
+      "Drive Complet",
+      "3 490 €",
+      "+ 169 € par mois",
+      "Jusqu’à 1 500 produits. Fiche Google à jour et tracts promo compris.",
+      "Au-delà : +10 € par mois par tranche de 250 produits. Abonnement 12 mois. TVA non applicable, art. 293 B du CGI."
+     ]
+    },
+    {
+     "id": "pilote",
+     "nom": "Programme pilote et tarifs",
+     "textes": [
+      "Le programme pilote",
+      "30 jours pour voir, avec vos vrais clients.",
+      "Places limitées. Je mets tout en place dans votre magasin, vous testez 30 jours, et on regarde ensemble les commandes reçues.",
+      "Ce que vous recevez",
+      "La mise en place offerte : catalogue importé, rayons, créneaux, places drive",
+      "Votre carte de fidélité, réglée avec vous",
+      "Affiche, autocollants et flyers avec votre QR code",
+      "20 minutes de prise en main sur place, avec votre équipe",
+      "Les corrections pendant les 30 jours",
+      "Un bilan chiffré à la fin : commandes, clients, créneaux les plus demandés",
+      "Ce que je vous demande",
+      "Accepter d'être cité comme référence si le test marche",
+      "Recevoir une fois un autre commerçant qui veut voir l’appli en vrai",
+      "Partager les chiffres du bilan avec moi, en toute franchise",
+      "15 minutes de retours par mois, et un témoignage chiffré après 3 mois",
+      "Ensuite, vous continuez au tarif pilote ci-dessous, ou vous arrêtez sans rien devoir.",
+      "Les tarifs pilotes",
+      "Si vous continuez après les 30 jours : la création est à moitié prix, puis l'abonnement mensuel. Aucune commission sur vos commandes.",
+      "Conseillé pour démarrer",
+      "Jusqu’à 500 produits",
+      "1 245 €",
+      "de création",
+      "puis",
+      "119 €",
+      "par mois",
+      "Appli à votre nom, rayons et créneaux",
+      "Tournée de préparation et « Je suis arrivé »",
+      "Fidélité, stock, promos et tracts, bilan",
+      "50 SMS par mois inclus",
+      "Jusqu’à 1 500 produits",
+      "1 745 €",
+      "169 €",
+      "Tout Drive",
+      "Kit bouton connecté « Panier prêt »",
+      "Play Store et fiche Google",
+      "Offert aux pilotes :",
+      "la mise en place pendant l'essai, et le kit bouton connecté.",
+      "Produits en plus :",
+      "+10 € par mois par tranche de 250 produits.",
+      "Sans engagement :",
+      "après l'essai, l'abonnement mensuel est majoré de 20 % (145 € ou 205 € par mois), résiliable chaque mois.",
+      "Après l'essai : 12 mois d'engagement (ou l'option sans engagement ci-dessus), 1 mois offert si l'abonnement est payé à l'année. TVA non applicable, art. 293 B du CGI.",
+      "Notre garantie",
+      "Pas de résultat, pas de facture.",
+      "Si votre appli reçoit moins de 30 commandes pendant les 30 jours du pilote, vous ne payez pas votre premier mois d'abonnement.",
+      "Le décompte vient de votre tableau de bord, que vous voyez comme moi. Pas de commission sur vos commandes, jamais."
+     ]
+    },
+    {
+     "id": "section8",
+     "nom": "Questions fréquentes",
+     "textes": [
+      "Questions fréquentes",
+      "Mes clients doivent-ils télécharger une appli ?",
+      "Non : un QR code ou un lien suffit. Ils peuvent ensuite la garder sur leur écran d’accueil.",
+      "Comment se passe le paiement ?",
+      "Au retrait, comme aujourd’hui. Le paiement en ligne s’ajoute en option.",
+      "Et si un produit manque ?",
+      "Le client a choisi d’avance : le remplacer par un produit proche ou le retirer, sans le payer.",
+      "À qui sont les données de mes clients ?",
+      "À vous. Elles ne sont ni revendues ni utilisées pour autre chose que vos commandes."
+     ]
+    },
+    {
+     "id": "inscription",
+     "nom": "Inscription",
+     "textes": [
+      "Réservez une place pilote drive.",
+      "Deux champs, c'est tout. Je vous rappelle sous 48 h ouvrées et je viens vous montrer l'appli dans votre magasin, en 10 minutes.",
+      "Plus rapide : appelez ou écrivez sur WhatsApp au [VOTRE TÉLÉPHONE].",
+      "Nom du magasin",
+      "Téléphone",
+      "Être rappelé pour une démo",
+      "Votre numéro sert seulement à vous rappeler. Il n'est ni revendu ni partagé. Vous pouvez demander sa suppression à tout moment."
+     ]
+    }
+   ],
+   "photos": [],
+   "titre": "Page magasins (drive)"
+  }
+ ],
+ "remplacements": {
+  "tel": "[VOTRE TÉLÉPHONE]",
+  "email": "[VOTRE E-MAIL]",
+  "siret": "[À COMPLÉTER]"
+ }
+}

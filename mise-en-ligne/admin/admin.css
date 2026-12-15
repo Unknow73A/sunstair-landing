@@ -1,0 +1,43 @@
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F4F2EE;color:#141414;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-bottom:1px solid #E2DED6;padding:10px 16px}
+.logo img{height:30px;display:block}.ret{color:#141414;font-weight:700;text-decoration:none;font-size:17px;padding:8px 4px}
+main{max-width:720px;margin:0 auto;padding:18px 16px 170px}
+h1{font-size:26px;margin:6px 0 14px;line-height:1.15}
+.aide{color:#3D3D3D;margin:0 0 16px;font-size:16px}
+.mut{color:#5C5C5C;font-size:15px;margin:6px 0}
+.flash{background:#E7F6EC;color:#0D5C2B;border:1px solid #A8DDB9;border-radius:12px;padding:12px 14px;font-weight:600}
+.err{background:#FDECEC;color:#8A1414;border-radius:12px;padding:12px 14px;font-weight:600}
+.carte{background:#fff;border:1px solid #E2DED6;border-radius:16px;padding:16px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:16px;margin:0 0 14px}
+input,textarea{display:block;width:100%;margin-top:6px;font:inherit;color:#141414;background:#fff;border:1.5px solid #CFC9BE;border-radius:12px;padding:12px 14px}
+textarea{resize:vertical;min-height:52px;line-height:1.4}
+input:focus,textarea:focus{outline:3px solid #FFB020;outline-offset:1px;border-color:#141414}
+.b1,.b2{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;font:700 17px/1 system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0}
+.b1{background:#FFB020;color:#141414}.b2{background:#fff;color:#141414;border:1.5px solid #141414}
+.lien{background:none;border:0;color:#8A4B00;font:600 15px system-ui,sans-serif;text-decoration:underline;padding:6px 0;cursor:pointer}
+.etat{border-radius:14px;padding:14px 16px;font-weight:700;margin:0 0 16px}
+.etat.ok{background:#E7F6EC;color:#0D5C2B}.etat.brouillon{background:#FFF1D2;color:#6B4200}
+.menu{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
+.menu a{display:block;background:#fff;border:1px solid #E2DED6;border-radius:16px;padding:16px 18px;text-decoration:none;color:#141414;position:relative}
+.menu a::after{content:"›";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:28px;color:#8A8378}
+.menu b{display:block;font-size:19px}.menu span{display:block;color:#5C5C5C;font-size:15px;margin-top:2px;padding-right:24px}
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:720px;margin:0 auto;background:rgba(255,255,255,.97);border-top:1px solid #E2DED6;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.actions form{margin:0}.actions .b1,.actions .b2{min-height:46px;font-size:16px;padding:0 10px;width:100%}.actions .large{grid-column:1/-1;order:-1}
+details{background:#fff;border:1px solid #E2DED6;border-radius:16px;margin:0 0 10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 44px 16px 18px;font-weight:700;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:26px;color:#8A8378}
+details[open] summary::after{content:"–"}
+details>div,details>.ch,details>button{margin-left:14px;margin-right:14px}
+.ch{margin:0 14px 12px;border-left:4px solid transparent;padding-left:8px}
+.ch.mod{border-left-color:#FFB020}
+.ch textarea{margin-top:0}
+.orig{font-size:14px;color:#5C5C5C;margin-top:4px}
+.pas{display:inline-block;background:#FFB020;color:#141414;font-size:13px;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.fq{border-top:1px solid #EEE9E0;padding-top:12px;margin:0 14px 12px}
+details>.b2{margin:4px 14px 16px}
+.ph img{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:12px;background:#EEE}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.vers{display:flex;align-items:center;justify-content:space-between;gap:12px}.vers b{display:block}
+.abandon{text-align:center;margin:0}.sortie{text-align:center;margin-top:24px}.sortie a{color:#5C5C5C}

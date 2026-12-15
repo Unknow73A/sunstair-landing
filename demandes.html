@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demandes de rappel · SunStair</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Inter,system-ui,sans-serif;color:#101010;background:#f6f6f4}
+header{background:#101010;color:#fff;padding:18px 20px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#cfcfcf;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.flt button{border:1px solid #c4c4c4;background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:#101010}.flt button[aria-pressed=true]{background:#101010;color:#fff;border-color:#101010}
+.etat{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:16px;color:#3d3d3d}
+.d{background:#fff;border:1px solid #e0e0e0;border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+.d.fait{opacity:.7}.l1{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.l1 b{font-size:18px;overflow-wrap:anywhere}
+.tag{font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;background:#eef3ef;color:#1f5a43}.tag.m{background:#fff3d1;color:#7a5200}
+.tel{font-size:17px;font-weight:700;color:#101010;text-decoration:none}.dt{font-size:13px;color:#5c5c5c}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.act a,.act button{border:0;border-radius:8px;padding:10px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none}
+.appel{background:#1f5a43;color:#fff}.wa{background:#e7f6ec;color:#14532d}.ok{background:#101010;color:#fff}.re{background:#f2f2f2;color:#101010}.sup{background:#fff;color:#a52a1d;border:1px solid #e4b7b1!important}
+</style></head><body>
+<header><h1>Demandes de rappel</h1><p>Les commerçants qui ont rempli « Être rappelé pour une démo ». Liste visible par vous seul.</p></header>
+<main>
+<div class="flt" role="group" aria-label="Filtrer"><button type="button" data-f="a-rappeler" aria-pressed="true">À rappeler</button><button type="button" data-f="rappele" aria-pressed="false">Rappelés</button><button type="button" data-f="" aria-pressed="false">Toutes</button></div>
+<div id="etat" class="etat">Chargement de la liste…</div>
+<div id="liste"></div>
+</main>
+<script>
+(function(){
+var filtre='a-rappeler', docs=[], db=null;
+var etat=document.getElementById('etat'), liste=document.getElementById('liste');
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function dateFr(s){try{return new Date(s).toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function rendre(){
+  var v=docs.filter(function(d){var x=d.data()||{};return !filtre||(x.statut||'a-rappeler')===filtre});
+  liste.textContent='';
+  if(!docs.length){etat.style.display='';etat.textContent='Aucune demande pour l’instant.';return}
+  etat.style.display=v.length?'none':'';if(!v.length)etat.textContent='Rien dans ce filtre.';
+  v.forEach(function(d){var x=d.data()||{},fait=x.statut==='rappele';
+    var c=el('div','d'+(fait?' fait':''));
+    var l1=el('div','l1');l1.appendChild(el('b','',String(x.commerce||'(sans nom)')));
+    l1.appendChild(el('span','tag'+(x.type==='magasin'?' m':''),x.type==='magasin'?'Magasin':'Restaurant'));
+    if(fait)l1.appendChild(el('span','tag','Rappelé'));c.appendChild(l1);
+    var t=String(x.telephone||''),n=t.replace(/[^0-9+]/g,'');
+    var a=el('a','tel',t);a.href='tel:'+n;c.appendChild(a);
+    c.appendChild(el('span','dt','Reçue '+dateFr(x.date)));
+    var act=el('div','act');
+    var ap=el('a','appel','Appeler');ap.href='tel:'+n;act.appendChild(ap);
+    var w=n.replace(/^\+/,'').replace(/^0(\d{9})$/,'33$1');var wa=el('a','wa','WhatsApp');wa.href='https://wa.me/'+w;wa.target='_blank';wa.rel='noopener';act.appendChild(wa);
+    var b=el('button',fait?'re':'ok',fait?'Remettre à rappeler':'Marquer rappelé');b.type='button';
+    b.onclick=function(){b.disabled=true;db.doc('demandes/'+d.id).update({statut:fait?'a-rappeler':'rappele'}).catch(function(){alert('La modification n’a pas pu être enregistrée.')}).then(function(){b.disabled=false})};act.appendChild(b);
+    var s=el('button','sup','Supprimer');s.type='button';
+    s.onclick=function(){if(confirm('Supprimer définitivement la demande de '+(x.commerce||'ce commerçant')+' ?')){s.disabled=true;db.doc('demandes/'+d.id).delete().catch(function(){alert('La suppression n’a pas marché.');s.disabled=false})}};act.appendChild(s);
+    c.appendChild(act);liste.appendChild(c)});
+}
+document.querySelectorAll('.flt button').forEach(function(b){b.onclick=function(){filtre=b.dataset.f;document.querySelectorAll('.flt button').forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});rendre()}});
+var minuteur=setTimeout(function(){etat.textContent='La liste ne répond pas encore. Elle s’affichera dès que la connexion revient.'},10000);
+if(!(window.claude&&window.claude.use)){clearTimeout(minuteur);etat.textContent='La liste ne s’ouvre que depuis Claude, connecté à votre compte.';return}
+window.claude.use('db').then(function(d){
+  if(!d){clearTimeout(minuteur);etat.textContent='La liste ne s’ouvre que depuis Claude, connecté à votre compte.';return}
+  db=d;
+  d.collection('demandes').orderBy('date','desc').onSnapshot(function(q){docs=q.docs;if(!q.metadata.fromCache)clearTimeout(minuteur);rendre()},
+    function(){clearTimeout(minuteur);etat.style.display='';etat.textContent='La liste n’a pas pu être lue.'});
+});
+})();
+</script></body></html>
