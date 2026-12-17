@@ -3852,7 +3852,15 @@ setTimeout(function(){
  if(D.splash&&ph.querySelector('.spl'))splash();
 },180);
 
-
+(function(){if(typeof V==='undefined'||typeof render!=='function')return;
+var MQ=matchMedia('(min-width:900px)');function W(){return document.body.classList.contains('appmode')&&MQ.matches}
+var vc=V.carte;V.carte=function(){var h=vc.apply(this,arguments);if(!W()||U.pro||U.tool)return h;var o='';try{if(M().order)o=V.order()}catch(e){o=''}
+return '<div class="pcw"><nav class="pcr" aria-label="Rayons"><b>Rayons</b></nav><div class="pcm">'+h+'</div>'+(o?'<aside class="pcc" aria-label="Votre panier">'+o+'</aside>':'<div></div>')+'</div>'};
+function deco(){var n=document.querySelector('.nav');if(n)n.setAttribute('data-nom',(typeof D!=='undefined'&&D.name)||'');var r=document.querySelector('.pcr'),t=document.querySelector('.pcm [role=tablist]');if(r&&t)r.appendChild(t)}
+var r0=render;render=function(){var x=r0.apply(this,arguments);try{deco()}catch(e){}return x};
+var last=W();var ob=new MutationObserver(function(){var w=W();if(w!==last){last=w;try{render()}catch(e){}}});ob.observe(document.body,{attributes:true,attributeFilter:['class']});
+MQ.addEventListener('change',function(){last=W();try{render()}catch(e){}});
+setTimeout(function(){try{render()}catch(e){}},0);})();
 }
 </script>
 <style>body.appmode #bar,body.appmode #cuL,body.appmode #cuR{display:none!important}
@@ -3882,5 +3890,44 @@ body.rdvmode #bAtj{order:1;background:#e6b84a!important;color:#16120a!important;
 </style>
 <script src="barre-drag.js"></script>
 <script>SunStairBarreDrag({poignee:'#pro2 [data-l12dep]',barre:'#pro2 .ptabs',boite:'#pro2',appliquer:function(p){window.__l12barre&&window.__l12barre(p)}});</script>
+
+<style id="site-pc">
+@media(min-width:900px){
+body.appmode .ph{display:flex;flex-direction:column}
+body.appmode .nav{order:-1;flex:0 0 60px;border-top:0;border-bottom:1px solid var(--line);justify-content:flex-end;align-items:center;gap:4px;padding:0 24px;margin:0!important;border-radius:0!important;box-shadow:none!important}
+body.appmode .nav::before{content:attr(data-nom);margin-right:auto;font:inherit;font-weight:800;font-size:18px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.appmode .nav button{flex:0 0 auto;max-width:none;flex-direction:row;gap:8px;height:42px;padding:0 16px;border-radius:10px;font-size:14px;cursor:pointer;transition:background-color .15s}
+body.appmode .nav button:hover{background:color-mix(in srgb,var(--acc) 8%,transparent);color:var(--ink)}
+body.appmode .nav button.on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink)}
+body.appmode .nav button:focus-visible,body.appmode .pcw button:focus-visible,body.appmode .pcw input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body.appmode .ph:has(.pcw) .cart{display:none!important}
+body.appmode .pcw{display:grid;grid-template-columns:170px minmax(0,1fr) 310px;gap:20px;max-width:1240px;margin:0 auto;padding:16px 24px 28px;align-items:start}
+body.appmode .pcw .top{padding:0 0 12px}
+body.appmode .pcr{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+body.appmode .pcr>b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:0 10px 6px}
+body.appmode .pcr [role=tablist]{display:flex;flex-direction:column;gap:2px;overflow:visible}
+body.appmode .pcr .chip{justify-content:flex-start;text-align:left;width:100%;height:auto;min-height:38px;padding:8px 10px;border:0;border-radius:10px;background:none;white-space:normal;line-height:1.25;cursor:pointer}
+body.appmode .pcr .chip:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+body.appmode .pcr .chip.on{background:var(--acc);color:var(--onacc,#fff)}
+body.appmode .pcm .pad{padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+body.appmode .pcm .pad>*:not(.it){grid-column:1/-1}
+body.appmode .pcm .hs{flex-wrap:wrap;overflow:visible}
+body.appmode .pcm .it{flex-direction:column;gap:8px;padding:10px;height:100%;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+body.appmode .pcm .it:hover{border-color:var(--acc);box-shadow:0 6px 18px -10px rgba(0,0,0,.35)}
+body.appmode .pcm .it .ph2{width:100%;height:auto;aspect-ratio:4/3}
+body.appmode .pcm .it .ph2 img{width:100%;height:100%;object-fit:cover}
+body.appmode .pcm .it .row *{align-items:flex-start!important;text-align:left!important;margin-left:0!important}
+body.appmode .pcm .it .row{flex-direction:column;align-items:flex-start!important;gap:2px}
+body.appmode .pcm .it::after{content:"+ Ajouter";margin-top:auto;align-self:stretch;text-align:center;font-weight:700;font-size:13px;padding:8px;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--ink)}
+body.appmode .pcm .it>.st{position:absolute;top:8px;right:8px}
+body.appmode .pcm .it{position:relative}
+body.appmode .pcc{position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain}
+body.appmode .pcc .top{padding:0 0 8px}
+body.appmode .pcc .pad{padding:0}
+body.appmode .pcc .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:900px) and (prefers-reduced-motion:reduce){body.appmode .nav button,body.appmode .pcm .it{transition:none}}
+</style>
+
 </body>
 </html>
