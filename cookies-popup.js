@@ -1,7 +1,7 @@
 /* SunStair : fenêtre d'information cookies (aucun traceur, donc rien à accepter). */
 (function () {
   var CLE = 'sunstair-cookies-vu';
-  var css = '.ck-fond{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(16,16,16,.35)}' +
+  var css = '.ck-fond{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(16,16,16,.35)}' +
     '.ck{width:100%;max-width:520px;background:#fff;color:#141414;border-radius:20px;padding:20px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);font:16px/1.5 Inter,system-ui,sans-serif}' +
     '.ck h2{margin:0 0 8px;font-size:20px;line-height:1.25;display:flex;align-items:center;gap:10px}' +
     '.ck p{margin:0 0 10px;color:#3D3D3D}.ck b{color:#141414}' +
