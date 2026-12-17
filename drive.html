@@ -261,7 +261,7 @@ function fit(){const av=autoVue(),ch=av==='pc'?choix:'';const W3=document.queryS
   // côté client : 300 × 620 (téléphone), 600 × 620 (pliant ouvert), 960 × 600, format 16:10 (ordinateur, site web)
   const c=ch==='tab'?{w:540,h:700,r:30,ri:'20px',p:'10px'}:vue==='pli'?{w:600,h:620,r:30,ri:'22px',p:'5px'}:vue==='pc'?{w:pw,h:Math.round(pw/1.6),r:12,ri:'0 0 8px 8px',p:'0 5px 5px'}:{w:300,h:620,r:42,ri:'37px',p:'5px'};
   ph.className='phone'+(vue==='pc'?' pc':vue==='pli'?' pli':'');ph.style.cssText='width:'+c.w+'px;height:'+c.h+'px;border-radius:'+c.r+'px;padding:'+c.p+';background:'+(vue==='pc'?'#2a2a2a':'#101010')+';box-shadow:0 24px 48px rgba(0,0,0,.18);position:relative;margin:0 auto';
-  ph.style.setProperty('--pad',vue==='pc'?'24px 5px 5px':'5px');ph.style.setProperty('--rin',c.ri);fc.style.cssText='border-radius:'+c.ri;
+  ph.style.setProperty('--pad',vue==='pc'?'24px 5px 5px':'5px');ph.style.setProperty('--rin',c.ri);fc.style.cssText='border-radius:'+c.ri;if(vue==='pc'){const VW=1100,iw=c.w-10,ih=c.h-29,k=Math.min(1,iw/VW);fc.style.cssText='position:absolute;left:5px;top:24px;flex:none;border-radius:'+c.ri+';transform-origin:0 0';fc.style.setProperty('width',Math.round(iw/k)+'px','important');fc.style.setProperty('height',Math.round(ih/k)+'px','important');fc.style.setProperty('transform','scale('+k+')','important')}
   try{fc.contentDocument.body.classList.toggle('appmode',vue==='pc')}catch(e){}
   // côté équipe : 980 (tablette), 400 (smartphone), 780 (pliant ouvert), pleine largeur (ordinateur)
   let auto='tab';try{auto=cw<=640?'tel':matchMedia(PLI).matches?'pli':'tab'}catch(e){}
