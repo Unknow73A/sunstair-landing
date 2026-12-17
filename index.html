@@ -80,13 +80,13 @@
 }
 .saut{position:absolute;left:12px;top:-60px;z-index:100;background:#101010;color:#fff;padding:12px 16px;border-radius:8px;font-weight:700;text-decoration:none}.saut:focus{top:12px}
 .hero-txt{display:flex;flex-direction:column;align-items:center;gap:22px}
-.hero-tel{display:block;width:min(56vw,250px);margin-top:8px}.hero-tel img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.18))}
-@media (min-width:1000px){.hero2{flex-direction:row !important;align-items:center !important;justify-content:space-between;text-align:left !important;gap:56px !important;padding-top:56px !important}.hero2 .hero-txt{align-items:flex-start;flex:1 1 0;min-width:0}.hero2 .hero-txt>div{justify-content:flex-start !important}.hero-tel{width:300px;flex:none;margin:0 24px 0 0;transform:rotate(3deg)}}
+.hero-tel{display:block;width:56%;max-width:300px;margin-top:8px}.hero-tel img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.18))}
+@media (min-width:1000px){.hero2{display:grid !important;grid-template-columns:minmax(0,1fr) 340px;gap:60px !important;max-width:1100px !important;align-items:center !important;text-align:left !important;padding-top:56px !important}.hero2 .hero-txt{align-items:flex-start;max-width:600px}.hero2 .hero-txt>div{justify-content:flex-start !important}.hero2 h1{font-size:60px !important}.hero-tel{width:320px;max-width:none;margin:0;transform:rotate(3deg)}}
 .faq-q summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative}.faq-q summary::-webkit-details-marker{display:none}
-.faq-q summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:500;line-height:1}.faq-q[open] summary::after{content:"\2212"}
+.faq-q summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:2.5px solid #101010;border-bottom:2.5px solid #101010;transform:translateY(-70%) rotate(45deg)}.faq-q[open] summary::after{transform:translateY(-20%) rotate(-135deg)}
 .faq-q summary:focus-visible,#sources-plus summary:focus-visible{outline:3px solid #101010;outline-offset:3px;border-radius:4px}
-#sources-plus summary{list-style:none;cursor:pointer;position:relative;padding:14px 48px 14px 0;border:1px solid #D8D8D8;border-radius:12px;padding-left:18px}#sources-plus summary::-webkit-details-marker{display:none}
-#sources-plus summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:26px}#sources-plus[open] summary::after{content:"\2212"}
+#sources-plus summary{list-style:none;cursor:pointer;position:relative;padding:14px 48px 14px 0;border:1px solid #D6D6D6;border-radius:14px;padding:18px 52px 18px 22px;background:#fff}#sources-plus summary::-webkit-details-marker{display:none}
+#sources-plus summary::after{content:"";position:absolute;right:22px;top:50%;width:11px;height:11px;border-right:2.5px solid #101010;border-bottom:2.5px solid #101010;transform:translateY(-70%) rotate(45deg)}#sources-plus[open] summary::after{transform:translateY(-20%) rotate(-135deg)}
 </style>
 <style id="rail-compact">
 @media (min-width:641px) and (max-width:1099px){
@@ -1688,9 +1688,9 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<section id="sources" style="padding: 80px 24px; border-top: 1px solid #E5E5E5">
+<section id="sources" style="padding: 40px 24px; border-top: 1px solid #E5E5E5">
 <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px">
-<details id="sources-plus"><summary><span style="font-weight: 800; font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.02em">Sources et crédits photos</span><span style="display: block; color: #5C5C5C; font-size: 15px; font-weight: 500; margin-top: 4px">D'où vient le chiffre de 25 %, auteurs et licences des photos</span></summary><div style="display: flex; flex-direction: column; gap: 18px; padding-top: 18px">
+<details id="sources-plus"><summary style="font-weight: 700; font-size: 18px">Sources du chiffre de 25 % et crédits photos</summary><div style="display: flex; flex-direction: column; gap: 18px; padding-top: 18px">
 <p style="margin: 0; color: #5C5C5C; font-size: 16px">Pour le chiffre de 25 %, nous ne citons que des sources publiques et vérifiables, avec un lien vers le document d'origine. Nous avons écarté les sites de vendeurs de logiciels, qui ont intérêt à grossir le chiffre. Les extraits sont de courtes citations, avec leur auteur.</p>
 <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 1.5">
 <li><b>ARPE, organisme public</b> (Autorité des relations sociales des plateformes d'emploi). Conseil des acteurs des plateformes, rapport du groupe de travail n°3 « Volet économique : indépendance et partage de la valeur », septembre 2025, page 3.<br>
