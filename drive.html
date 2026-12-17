@@ -76,6 +76,7 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 .faq-q p{margin:8px 0 0}.faq-q:last-of-type{border-bottom:0}
 .faq-q summary:focus-visible{outline:3px solid #101010;outline-offset:3px;border-radius:4px}
 @media (min-width:760px){.tarifs-f{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+#phone.pc .barre{height:24px;font-size:10.5px}#phone.pc .barre span{width:8px;height:8px}#phone.pc .barre b{padding:2px 10px}
 </style>
 </head><body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -228,10 +229,10 @@ const PLI='(min-width: 641px) and (max-width: 960px) and (min-aspect-ratio: 4/5)
 function autoVue(){const w=document.documentElement.clientWidth;try{if(w<=640)return 'tel';if(matchMedia(PLI).matches)return 'pli';if(w>=1100&&matchMedia('(hover: hover) and (pointer: fine)').matches)return 'pc'}catch(e){}return ''}
 let choix='pc';document.querySelectorAll('.app-b').forEach(b=>b.onclick=()=>{choix=b.dataset.app;fit()});
 function fit(){const av=autoVue(),ch=av==='pc'?choix:'';vue=ch?(ch==='tab'?'':ch):av;const ca=document.getElementById('choix-app');ca.hidden=!ch;ca.querySelectorAll('.app-b').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===ch?'true':'false'));const cw=document.documentElement.clientWidth,H=innerHeight,ph=document.getElementById('phone'),tb=document.getElementById('tablet');
-  // côté client : 300 × 620 (téléphone), 600 × 620 (pliant ouvert), 1100 × 680 (ordinateur, site web)
-  const c=ch==='tab'?{w:540,h:700,r:30,ri:'20px',p:'10px'}:vue==='pli'?{w:600,h:620,r:30,ri:'22px',p:'5px'}:vue==='pc'?{w:Math.min(1100,cw-40),h:680,r:14,ri:'0 0 9px 9px',p:'0 6px 6px'}:{w:300,h:620,r:42,ri:'37px',p:'5px'};
+  // côté client : 300 × 620 (téléphone), 600 × 620 (pliant ouvert), 960 × 560 (ordinateur, site web)
+  const c=ch==='tab'?{w:540,h:700,r:30,ri:'20px',p:'10px'}:vue==='pli'?{w:600,h:620,r:30,ri:'22px',p:'5px'}:vue==='pc'?{w:Math.min(960,cw-40),h:560,r:12,ri:'0 0 8px 8px',p:'0 5px 5px'}:{w:300,h:620,r:42,ri:'37px',p:'5px'};
   ph.className='phone'+(vue==='pc'?' pc':vue==='pli'?' pli':'');ph.style.cssText='width:'+c.w+'px;height:'+c.h+'px;border-radius:'+c.r+'px;padding:'+c.p+';background:'+(vue==='pc'?'#2a2a2a':'#101010')+';box-shadow:0 24px 48px rgba(0,0,0,.18);position:relative;margin:0 auto';
-  ph.style.setProperty('--pad',vue==='pc'?'34px 6px 6px':'5px');ph.style.setProperty('--rin',c.ri);fc.style.cssText='border-radius:'+c.ri;
+  ph.style.setProperty('--pad',vue==='pc'?'24px 5px 5px':'5px');ph.style.setProperty('--rin',c.ri);fc.style.cssText='border-radius:'+c.ri;
   try{fc.contentDocument.body.classList.toggle('appmode',vue==='pc')}catch(e){}
   // côté équipe : 980 (tablette), 400 (smartphone), 780 (pliant ouvert), pleine largeur (ordinateur)
   let auto='tab';try{auto=cw<=640?'tel':matchMedia(PLI).matches?'pli':'tab'}catch(e){}
