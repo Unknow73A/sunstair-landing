@@ -2216,7 +2216,7 @@ setTimeout(function(){
   pullState();return h};
  /* suivi de la commande */
  const _ok=V.orderok;V.orderok=()=>{const o=U.lastOrder;if(!o||!o.srv)return _ok();const F=['Nouvelle','En préparation','Prête','Retirée'],k=o.st==='Paiement'||o.st==='À confirmer'?-1:Math.max(0,F.indexOf(o.st));
-  const np=(pushOk()&&!o.pushOn&&!['Prête','Retirée','Annulée'].includes(o.st))||(!pushOk()&&window.Notification&&Notification.permission==='default');
+  const np=(pushOk()&&!o.pushOn&&!['Prête','Retirée','Annulée'].includes(o.st))||false;
   return `<div class="pad" style="padding-top:34px"><div class="ok" style="${o.st==='Annulée'?'background:#b4502c':o.st==='Paiement'||o.st==='À confirmer'?'background:#c98a1b':''}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
   <h2 class="h1" style="text-align:center">Commande n° ${esc(o.num)}</h2><p style="text-align:center;font-weight:700;margin:0">${o.st==='Paiement'?'En attente du paiement':o.st==='Annulée'?'Annulée par le commerce':o.st==='À confirmer'?'En attente de confirmation du commerce':o.st==='Prête'?'Prête : vous pouvez venir la chercher':esc(LAB[o.st]||o.st)+' · retrait '+hh(o.slot)}</p>${o.st==='À confirmer'?'<p class="mu" style="text-align:center;margin:6px 0 0">Vous avez passé plusieurs commandes en peu de temps : le commerce vérifie celle-ci avant de la préparer. S’il vous envoie un SMS, répondez OUI suivi du numéro de commande. Vous verrez sa réponse ici.</p>':''}
   <div class="row" style="justify-content:space-between;margin-top:16px;font-size:12.5px;font-weight:700">${F.map((s,i)=>`<span style="color:${i<=k&&o.st!=='Annulée'?'var(--acc)':'#9a9a9a'}">${i<=k&&o.st!=='Annulée'?'●':'○'} ${LAB[s]}</span>`).join('')}</div>
@@ -2230,7 +2230,7 @@ setTimeout(function(){
   if(o.refunded)h=h.replace('<div class="cd" style="margin-top:16px">',`<div class="cd" style="margin-top:16px;background:#e3f0e8;color:#1f5a3f">✔ ${eur(o.total)} remboursés sur votre carte (sous 5 à 10 jours selon votre banque).</div><div class="cd" style="margin-top:10px">`);
   h=h.replace(/<button class="btn" type="button" data-srvn="1">[^<]*<\/button>/,'');
   return o.refunded?h.replace('✔ Payée en ligne','Remboursée').replace('Paiement au retrait','Remboursée'):h};
- function notify(t){try{if(window.Notification&&Notification.permission==='granted')new Notification(D.name||'Commande',{body:t,tag:'sunstep-order'})}catch(e){}}
+ function notify(t){try{if(!pushOk())return;if(window.Notification&&Notification.permission==='granted')new Notification(D.name||'Commande',{body:t,tag:'sunstep-order'})}catch(e){}}
  async function track(){const o=U.lastOrder;if(!o||!o.srv||o.st==='Retirée'||o.st==='Annulée'||isMerchant())return;
   let r=null;try{r=await SRV.call('order_status',{p_id:o.id,p_token:o.token});net=true}catch(e){net=false}
   if(r&&r.ok&&(r.st!==o.st||!!r.paid!==!!o.paid||!!r.refunded!==!!o.refunded)){const was=o.st;o.st=r.st;o.paid=!!r.paid;o.refunded=!!r.refunded;o.why=r.why||null;const M=jget(mineK(),[]);const m=M.find(x=>x.id===o.id);if(m){m.st=r.st;m.paid=o.paid;m.refunded=o.refunded;m.why=o.why;jset(mineK(),M)}if(was==='Paiement'&&r.st==='Nouvelle'&&o.paid)toast('Paiement reçu : commande '+o.num+' acceptée');if(was==='À confirmer'&&r.st==='Nouvelle')toast('Le commerce a confirmé votre commande '+o.num);
@@ -3930,7 +3930,7 @@ body.rdvmode #bAtj{order:1;background:#e6b84a!important;color:#16120a!important;
 
 
 
-<style id="site-pc">
+<style id="site-pc">@media(min-width:700px){body.appmode .toast{top:68px}}
 @media(min-width:700px){
 body.appmode .ph{display:flex;flex-direction:column;position:relative}
 body.appmode .nav{order:-1;flex:0 0 56px;border-top:0;border-bottom:1px solid var(--line);justify-content:flex-end;align-items:center;gap:2px;padding:0 20px;margin:0!important;border-radius:0!important;box-shadow:none!important}

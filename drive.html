@@ -256,6 +256,7 @@ function smsPrete(o,nom){let d;try{d=fc.contentDocument}catch(e){return}if(!d||!
   const t=(nom||'Le magasin')+' : votre commande '+(o.num||'')+' est prête. Garé sur une place drive ? Touchez « Je suis arrivé » dans l’appli. Au comptoir, donnez le code '+(code||'indiqué dans l’appli')+'.';
   const w=d.createElement('div');w.id='smsrd';w.style.cssText='position:fixed;inset:0;z-index:93;background:#0008;display:flex;align-items:flex-end;justify-content:center';
   const c=d.createElement('div');c.style.cssText='color-scheme:light;background:#fff;color:#1d1a16;border-radius:22px 22px 0 0;padding:20px 18px;width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px;font:15px system-ui;max-height:90vh;overflow:auto';
+  if(d.body.classList.contains('appmode')){w.style.alignItems='flex-start';w.style.justifyContent='flex-end';w.style.padding='70px 24px';w.style.background='#0005';c.style.borderRadius='18px';c.style.maxWidth='380px';c.style.boxShadow='0 18px 40px -12px #000'}
   const h=d.createElement('div');h.style.cssText='text-align:center;font-size:13px;color:#6a6258';h.textContent='Messages · SMS reçu (démo)';
   const m=d.createElement('div');m.style.cssText='background:#f1eee8;margin-right:40px;border-radius:18px;padding:10px 12px;line-height:1.4';m.textContent=t;
   const b=d.createElement('button');b.type='button';b.style.cssText='background:transparent;color:#1f6b4b;border:2px solid #1f6b4b;border-radius:14px;padding:12px;font:800 15px system-ui;cursor:pointer';b.textContent='Fermer';
