@@ -67,13 +67,26 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <style id="lisible">.tarif-barre,.tc s{color:#5C5C5C !important}</style>
+<style id="design2">
+.saut{position:absolute;left:12px;top:-60px;z-index:100;background:#101010;color:#fff;padding:12px 16px;border-radius:8px;font-weight:700;text-decoration:none}.saut:focus{top:12px}
+.hero-tel{display:block;width:56%;max-width:300px;margin:26px auto 0}.hero-tel img{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.2))}
+@media (min-width:1000px){.hero2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:60px;align-items:center;padding-left:max(24px,calc(50% - 550px)) !important;padding-right:max(24px,calc(50% - 550px)) !important}.hero2 .hero-txt{max-width:600px}.hero2 h1{font-size:56px}.hero-tel{width:300px;margin:0;transform:rotate(3deg)}}
+.faq-q{display:block}.faq-q summary{list-style:none;cursor:pointer;position:relative;padding-right:36px;font-weight:700;font-size:15px}.faq-q summary::-webkit-details-marker{display:none}
+.faq-q summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2.5px solid #101010;border-bottom:2.5px solid #101010;transform:translateY(-70%) rotate(45deg)}.faq-q[open] summary::after{transform:translateY(-20%) rotate(-135deg)}
+.faq-q p{margin:8px 0 0}.faq-q:last-of-type{border-bottom:0}
+.faq-q summary:focus-visible{outline:3px solid #101010;outline-offset:3px;border-radius:4px}
+@media (min-width:760px){.tarifs-f{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style>
 </head><body>
+<a class="saut" href="#contenu">Aller au contenu</a>
 <div class="hd"><span class="lgo"><img src="logo.svg" alt="SunStair"><span class="slogan">Votre commerce, votre appli</span></span><div class="sw" role="group" aria-label="Type de commerce"><a href="index.html">Restaurant</a><span class="on" aria-current="page">Magasin</span></div></div>
-<section><div class="k">Pour les supérettes, épiceries et primeurs · Annecy, Aix-les-Bains, Chambéry</div>
+<main id="contenu">
+<section class="hero2"><div class="hero-txt"><div class="k">Pour les supérettes, épiceries et primeurs · Annecy, Aix-les-Bains, Chambéry</div>
 <h1>Le drive de votre quartier, à votre nom.</h1>
 <p>Vos clients font leurs courses sur leur téléphone, choisissent leur créneau et passent prendre leurs sacs prêts. Pas de plateforme entre vous et eux, pas de commission sur les commandes.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button type="button" class="cta" data-vers="inscription">Réserver une place pilote</button><button type="button" class="cta2" data-vers="essayer" style="background:#fff;color:#101010">Essayer la démo drive</button></div>
 <div class="chips"><span>Places pilotes limitées</span><span>30 jours pour tester</span><span>Sans engagement pendant l’essai</span></div>
+</div><a href="#essayer" class="hero-tel" aria-label="Essayer la démo drive"><img src="images/drive-telephone.webp" width="600" height="1242" alt="Écran d’accueil de l’appli de démo : Épicerie Atlas, bouton Faire mes courses" fetchpriority="high"></a>
 </section>
 <section class="g" id="essayer"><div class="w">
 <h2>Essayez par vous-même</h2>
@@ -121,8 +134,8 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 
 <ul><li>Commandes du jour et des prochains jours, à part</li><li>Places restantes par créneau, limite réglable</li><li>Stock et réassort : un produit à 0 passe « épuisé » tout seul</li><li>Promos de la semaine et tracts à imprimer ou partager</li><li>Codes par personne : chacun voit ce qui le concerne</li></ul></section>
 <section><div class="k">Les formules</div><h2>Un prix fixe, pas de commission.</h2>
-<div class="f"><h3>Drive</h3><div class="pr">2 490 € <small>création</small></div><div style="font-weight:700">+ 119 € par mois</div><p style="font-size:14px;margin-top:6px">Jusqu’à 500 produits. Appli à votre nom, créneaux, « Je suis arrivé », espace drive.</p></div>
-<div class="f"><h3>Drive Complet</h3><div class="pr">3 490 € <small>création</small></div><div style="font-weight:700">+ 169 € par mois</div><p style="font-size:14px;margin-top:6px">Jusqu’à 1 500 produits. Fiche Google à jour et tracts promo compris.</p></div>
+<div class="tarifs-f"><div class="f"><h3>Drive</h3><div class="pr">2 490 € <small>création</small></div><div style="font-weight:700">+ 119 € par mois</div><p style="font-size:14px;margin-top:6px">Jusqu’à 500 produits. Appli à votre nom, créneaux, « Je suis arrivé », espace drive.</p></div>
+<div class="f"><h3>Drive Complet</h3><div class="pr">3 490 € <small>création</small></div><div style="font-weight:700">+ 169 € par mois</div><p style="font-size:14px;margin-top:6px">Jusqu’à 1 500 produits. Fiche Google à jour et tracts promo compris.</p></div></div>
 <p style="font-size:13px;color:#5c5c5c;margin-top:10px">Au-delà : +10 € par mois par tranche de 250 produits. Abonnement 12 mois. TVA non applicable, art. 293 B du CGI.</p></section>
 <section class="pil" id="pilote"><div class="k">Le programme pilote</div>
 <h2>30 jours pour voir, avec vos vrais clients.</h2>
@@ -136,13 +149,14 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 <div class="gar"><div><span class="k">Notre garantie</span><h3>Pas de résultat, pas de facture.</h3></div><div><p class="g1">Si votre appli reçoit moins de 30 commandes pendant les 30 jours du pilote, vous ne payez pas votre premier mois d'abonnement.</p><p class="g2">Le décompte vient de votre tableau de bord, que vous voyez comme moi. Pas de commission sur vos commandes, jamais.</p></div></div>
 </section>
 <section class="g"><h2>Questions fréquentes</h2>
-<div class="q"><b>Mes clients doivent-ils télécharger une appli ?</b><p>Non : un QR code ou un lien suffit. Ils peuvent ensuite la garder sur leur écran d’accueil.</p></div>
-<div class="q"><b>Comment se passe le paiement ?</b><p>Au retrait, comme aujourd’hui. Le paiement en ligne s’ajoute en option.</p></div>
-<div class="q"><b>Et si un produit manque ?</b><p>Le client a choisi d’avance : le remplacer par un produit proche ou le retirer, sans le payer.</p></div>
-<div class="q" style="border:0"><b>À qui sont les données de mes clients ?</b><p>À vous. Elles ne sont ni revendues ni utilisées pour autre chose que vos commandes.</p></div></section>
+<details class="q faq-q" open><summary>Mes clients doivent-ils télécharger une appli ?</summary><p>Non : un QR code ou un lien suffit. Ils peuvent ensuite la garder sur leur écran d’accueil.</p></details>
+<details class="q faq-q"><summary>Comment se passe le paiement ?</summary><p>Au retrait, comme aujourd’hui. Le paiement en ligne s’ajoute en option.</p></details>
+<details class="q faq-q"><summary>Et si un produit manque ?</summary><p>Le client a choisi d’avance : le remplacer par un produit proche ou le retirer, sans le payer.</p></details>
+<details class="q faq-q"><summary>À qui sont les données de mes clients ?</summary><p>À vous. Elles ne sont ni revendues ni utilisées pour autre chose que vos commandes.</p></details></section>
 <div style="height:24px"></div>
 <section id="inscription" class="ins"><div class="dk2"><div><h2>Réservez une place pilote drive.</h2><p>Deux champs, c'est tout. Je vous rappelle sous 48 h ouvrées et je viens vous montrer l'appli dans votre magasin, en 10 minutes.</p></div>
-<form data-lead="magasin"><label>Nom du magasin<input type="text" placeholder="Ex. Épicerie du Lac"></label><label>Téléphone<input type="tel" placeholder="06 …"></label><button type="button" data-lead-send>Être rappelé pour une démo</button><span>Votre numéro sert seulement à vous rappeler. Il n'est ni revendu ni partagé. Vous pouvez demander sa suppression à tout moment.</span></form></div></section>
+<form data-lead="magasin"><label>Nom du magasin<input type="text" name="magasin" autocomplete="organization" required placeholder="Ex. Épicerie du Lac"></label><label>Téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel" required placeholder="06 …"></label><button type="button" data-lead-send>Être rappelé pour une démo</button><span>Votre numéro sert seulement à vous rappeler. Il n'est ni revendu ni partagé. Vous pouvez demander sa suppression à tout moment.</span></form></div></section>
+</main>
 <a href="#" class="vers-haut" aria-label="Remonter en haut de la page" title="Remonter en haut"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></a>
 <div class="ft">SunStair · Applis de commande pour commerces de proximité · <a href="mentions-legales.html" style="color:inherit">Mentions légales</a> · <a href="confidentialite.html" style="color:inherit">Confidentialité</a> · <a href="cookies.html" style="color:inherit">Cookies</a><br>Écrans : magasin de démonstration, données d’exemple.</div>
 <script src="atlas-seed.js"></script>
