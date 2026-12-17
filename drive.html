@@ -98,6 +98,15 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 #essayer .w.d3 .d3-c>.cap:first-of-type{margin-top:0}
 #essayer .w.d3.d3-eq #phone,#essayer .w.d3.d3-eq .d3-c>.cap:not(#cap-tab){display:none!important}
 #essayer .w.d3.d3-cli #tablet,#essayer .w.d3.d3-cli #cap-tab{display:none!important}
+#essayer .w.d3{grid-template-columns:250px minmax(0,1fr) 280px}
+#essayer .w.d3 .d3-d{display:flex!important;flex-direction:column;gap:16px;grid-column:3;grid-row:3;text-align:left}
+#essayer .w.d3 .d3-d .d3-steps{position:static;width:auto}
+.d3-prep{background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.d3-prep>b{font-size:14px}.d3-prep>small{font-size:13px;color:#5c5c5c;line-height:1.35}
+.prep-tel{position:relative;margin:8px auto 0;width:250px;height:500px;border-radius:30px;background:#101010;padding:6px;box-sizing:border-box;box-shadow:0 14px 30px rgba(0,0,0,.16);overflow:hidden}
+.prep-tel iframe{position:absolute;left:6px;top:6px;border:0;border-radius:24px;background:#fff;transform-origin:0 0;width:375px;height:775px;transform:scale(.6293)}
+.prep-tel .voile{position:absolute;inset:6px;border-radius:24px;background:#1d2a24;color:#fff;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.prep-tel.wait .voile{display:flex}
 #phone.pc .barre{height:24px;font-size:10.5px}#phone.pc .barre span{width:8px;height:8px}#phone.pc .barre b{padding:2px 10px}
 </style>
 </head><body>
@@ -146,7 +155,7 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 <div class="cap" id="cap-tab"><span id="cap-t">La tablette de votre équipe</span><small>La commande arrive ici. Passez-la « En préparation », puis « Prête ».</small></div>
 <div class="tablet wait" id="tablet"><iframe id="fm" title="Espace commerçant de démo" src="about:blank"></iframe><div class="voile" aria-hidden="true">Ouverture de l’espace de l’équipe…</div></div>
 <p class="hint">Démo fictive : aucune commande n’est envoyée à un vrai magasin.</p>
-</div>
+</div><div class="d3-d" hidden><div class="d3-prep"><b>Le préparateur de commande</b><small>Sur son téléphone, il voit les commandes à préparer et coche les produits en rayon.</small><div class="prep-tel" id="prep-tel"><iframe id="fp" title="Préparateur de commande (démo)" tabindex="0"></iframe><div class="voile" aria-hidden="true">Ouverture…</div></div></div></div>
 </div></section><section><h2>Ce qui change pour vos clients</h2>
 <div class="card"><b>Ils commandent quand ils veulent</b><p>Le soir sur le canapé, pour demain ou pour la semaine. Jusqu’à 6 jours à l’avance.</p></div>
 <div class="card"><b>Ils voient ce qui reste</b><p>Chaque créneau affiche « libre », « presque plein » ou « complet ». Pas de mauvaise surprise.</p></div>
@@ -204,7 +213,20 @@ fm.addEventListener('load',()=>{if(fm.src.endsWith('about:blank'))return;libre(f
     for(let t=0;t<5;t++){const who=()=>/Qui êtes-vous/.test(doc().body.innerText);
       const m=[...doc().querySelectorAll('#pro2 button')].find(x=>/Marc/.test(x.textContent));if(m){m.click();await sleep(300)}
       for(const c of '1234'){const k=[...doc().querySelectorAll('#pro2 button')].find(x=>x.textContent.trim()===c);k&&k.click();await sleep(90)}
-      await sleep(700);if(!who()&&doc().querySelector('#pro2 .ptabs'))break}TB.classList.remove('wait');})()});
+      await sleep(700);if(!who()&&doc().querySelector('#pro2 .ptabs'))break}TB.classList.remove('wait');if(document.querySelector('#essayer .w.d3'))prep()})()});
+
+// préparateur de commande (PC, colonne de droite)
+const fp=document.getElementById('fp');
+function prep(){if(fp.getAttribute('src')||!(ready&2))return;document.getElementById('prep-tel').classList.add('wait');fp.src='app.html#commerce'}
+fp.addEventListener('load',()=>{if(!fp.getAttribute('src'))return;libre(fp);(async()=>{const doc=()=>fp.contentDocument;await sleep(900);
+  if(!doc().body.classList.contains('pro2')){const p=doc().getElementById('bPro');p&&p.click();await sleep(900)}
+  {const lo=doc().querySelector('#pro2 [data-pa="logout"]');if(lo&&!/Sam/.test(doc().querySelector('#pro2').innerText.slice(0,200))){lo.click();await sleep(400)}}
+  for(let t=0;t<5;t++){const who=()=>/Qui êtes-vous/.test(doc().body.innerText);
+    const m=[...doc().querySelectorAll('#pro2 button')].find(x=>/Sam/.test(x.textContent));if(m){m.click();await sleep(300)}
+    for(const c of '2222'){const k=[...doc().querySelectorAll('#pro2 button')].find(x=>x.textContent.trim()===c);k&&k.click();await sleep(90)}
+    await sleep(700);if(!who()&&doc().querySelector('#pro2 .ptabs'))break}
+  const cu=doc().querySelector('#pro2 [data-ptab2="cui"]');cu&&cu.click();await sleep(300);
+  document.getElementById('prep-tel').classList.remove('wait')})()});
 // ouverture animée de l'appli, comme sur la page restaurant
 const ACC={montagne:'#2f5d3a',lac:'#1c6aa3',moderne:'#b4502c',familial:'#d8452f'};
 function splash(){try{const S=JSON.parse(localStorage.getItem(KEY)),d=S.demos[S.cur],ph=document.getElementById('phone');
@@ -257,7 +279,7 @@ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=async()=>{const s=
 const PLI='(min-width: 641px) and (max-width: 960px) and (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) and (pointer: coarse), (horizontal-viewport-segments: 2)';
 function autoVue(){const w=document.documentElement.clientWidth;try{if(w<=640)return 'tel';if(matchMedia(PLI).matches)return 'pli';if(w>=1100&&matchMedia('(hover: hover) and (pointer: fine)').matches)return 'pc'}catch(e){}return ''}
 let choix='pc';document.querySelectorAll('.app-b').forEach(b=>b.onclick=()=>{choix=b.dataset.app;fit()});
-function fit(){const av=autoVue(),ch=av==='pc'?choix:'';const W3=document.querySelector('#essayer .w');W3.classList.toggle('d3',av==='pc');if(av==='pc'&&!W3.classList.contains('d3-eq'))W3.classList.add('d3-cli');const D3=document.querySelector('.d3-c');const pw=Math.min(960,av==='pc'&&D3?D3.clientWidth:document.documentElement.clientWidth-40);vue=ch?(ch==='tab'?'':ch):av;const ca=document.getElementById('choix-app');ca.hidden=!ch;ca.querySelectorAll('.app-b').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===ch?'true':'false'));const cw=document.documentElement.clientWidth,H=innerHeight,ph=document.getElementById('phone'),tb=document.getElementById('tablet');
+function fit(){const av=autoVue(),ch=av==='pc'?choix:'';const W3=document.querySelector('#essayer .w');W3.classList.toggle('d3',av==='pc');{const st=document.querySelector('.d3-steps'),dd=document.querySelector('.d3-d'),nm=document.querySelector('label[for=demo-nom]');if(av==='pc'){dd.hidden=false;if(st.parentNode!==dd)dd.prepend(st);prep()}else{dd.hidden=true;if(st.parentNode===dd)nm.after(st)}}if(av==='pc'&&!W3.classList.contains('d3-eq'))W3.classList.add('d3-cli');const D3=document.querySelector('.d3-c');const pw=Math.min(960,av==='pc'&&D3?D3.clientWidth:document.documentElement.clientWidth-40);vue=ch?(ch==='tab'?'':ch):av;const ca=document.getElementById('choix-app');ca.hidden=!ch;ca.querySelectorAll('.app-b').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===ch?'true':'false'));const cw=document.documentElement.clientWidth,H=innerHeight,ph=document.getElementById('phone'),tb=document.getElementById('tablet');
   // côté client : 300 × 620 (téléphone), 600 × 620 (pliant ouvert), 960 × 600, format 16:10 (ordinateur, site web)
   const c=ch==='tab'?{w:540,h:700,r:30,ri:'20px',p:'10px'}:vue==='pli'?{w:600,h:620,r:30,ri:'22px',p:'5px'}:vue==='pc'?{w:pw,h:Math.round(pw/1.6),r:12,ri:'0 0 8px 8px',p:'0 5px 5px'}:{w:300,h:620,r:42,ri:'37px',p:'5px'};
   ph.className='phone'+(vue==='pc'?' pc':vue==='pli'?' pli':'');ph.style.cssText='width:'+c.w+'px;height:'+c.h+'px;border-radius:'+c.r+'px;padding:'+c.p+';background:'+(vue==='pc'?'#2a2a2a':'#101010')+';box-shadow:0 24px 48px rgba(0,0,0,.18);position:relative;margin:0 auto';
