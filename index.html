@@ -507,6 +507,28 @@ html{scroll-behavior:smooth}
 .vue-pc .cli-zone>*{width:min(100%,560px);align-self:center;box-sizing:border-box}
 .vue-pc .cli-nav{left:50%;right:auto;width:min(calc(100% - 18px),540px) !important;transform:translateX(-50%)}
 .cli-filtres{display:contents}
+.d3-gauche,.d3-centre{display:contents}
+.d3-guide,.d3-onglets{display:none}
+.demo-3col{max-width:min(1760px,100%) !important;display:grid !important;grid-template-columns:270px minmax(0,1fr) 250px;column-gap:28px;row-gap:22px !important;align-items:start !important;position:relative}
+.demo-3col>.d3-titre{grid-column:1 / -1}
+.demo-3col>.d3-pied{grid-column:1 / -1}
+.demo-3col>.d3-gauche{grid-column:1;display:flex;flex-direction:column;gap:18px;background:#FFFFFF;border:1px solid #E2E2E2;border-radius:16px;padding:18px;box-sizing:border-box}
+.demo-3col .d3-gauche>*{justify-content:flex-start !important;align-items:flex-start !important;text-align:left !important;width:100%;box-sizing:border-box}
+.demo-3col .d3-nom{flex-direction:column}
+.demo-3col .d3-nom input{width:100% !important;box-sizing:border-box}
+.demo-3col .demo-perso-btn{width:auto !important;text-align:left}
+.demo-3col .choix-app>div{flex-wrap:wrap;border-radius:14px !important}
+.demo-3col .demo-perso *{justify-content:flex-start !important;text-align:left !important}
+.demo-3col .d3-etapes{position:absolute;right:0;top:auto;width:250px;margin-top:0;flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;gap:10px !important;background:#FFFFFF;border:1px solid #E2E2E2;border-radius:16px;padding:16px;box-sizing:border-box}
+.demo-3col .d3-etapes>span{white-space:normal;text-align:left;border-radius:12px !important;padding:12px !important;font-size:14px !important;line-height:1.3}
+.demo-3col .d3-etapes>.d3-guide{display:block;padding:0 !important;font-size:13px !important;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#5C5C5C}
+.demo-3col>.d3-centre{grid-column:2;display:flex;flex-direction:column;align-items:center;gap:22px;min-width:0}
+.demo-3col .d3-onglets{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#FFFFFF;border:1px solid #D6D6D6;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.d3-onglet{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;border:0;background:transparent;color:#3D3D3D;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.d3-onglet[aria-selected="true"]{background:#101010;color:#FFFFFF}
+.demo-3col .d3-fleche,.demo-3col .d3-legende{display:none !important}
+.d3-vue-client .d3-pro,.d3-vue-equipe .d3-cli{display:none !important}
+
 .vue-pc .cli-cadre{width:min(1180px,100%) !important;height:680px !important}
 .vue-pc .cli-nav{order:-1;position:relative;left:auto;bottom:auto;transform:none;width:auto !important;border-radius:0;border:0 !important;border-bottom:1px solid rgba(255,255,255,.25) !important;display:flex !important;justify-content:center;gap:6px;padding:8px 12px !important}
 .vue-pc .cli-nav button{flex-direction:row !important;gap:7px !important;padding:8px 16px !important;font-size:14px !important}
@@ -623,16 +645,18 @@ html{scroll-behavior:smooth}
 </section>
 
 <section id="demo" style="background: #F2F2F2; padding: 64px 24px 72px">
-<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div class="{{demoClasse}}" style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<div class="d3-titre" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
 <h2 style="margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.05; letter-spacing: -0.03em">Essayez par vous-même</h2>
 <p style="margin: 0; font-size: 17px; color: #5C5C5C; max-width: 620px">{{demoIntro}}, faite avec SunStair Studio. En haut, l'appli de vos clients. En dessous, l’espace de votre équipe. Tout est cliquable.</p>
 </div>
 
-<label for="demo-nom" style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">Voyez-la à votre nom :
+<div class="d3-gauche">
+<label class="d3-nom" for="demo-nom" style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">Voyez-la à votre nom :
 <input id="demo-nom" type="text" maxlength="28" value="{{nomSaisi}}" onChange="{{saisirNom}}" placeholder="Nom de votre restaurant" style="width: 260px; max-width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #C4C4C4; background: #FFFFFF; color: #101010; font-size: 16px">
 </label>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+<div class="d3-etapes" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+<span class="d3-guide">Suivez le guide</span>
 <sc-for list="{{etapesDemo}}" as="s" hint-placeholder-count="4">
 <span style="{{s.style}}">{{s.label}}</span>
 </sc-for>
@@ -680,9 +704,12 @@ html{scroll-behavior:smooth}
 </div>
 </sc-if>
 <sc-if value="{{estPC}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Voir la démo sur" class="choix-app" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px"><span style="font-size: 14px; font-weight: 600; color: #3D3D3D">Voir la démo sur :</span><div style="display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D6D6D6"><sc-for list="{{appareils}}" as="ap" hint-placeholder-count="4"><button type="button" onClick="{{ap.choisir}}" aria-pressed="{{ap.actif}}" style="{{ap.style}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ap.icone}}"></path></svg>{{ap.label}}</button></sc-for></div></div></sc-if>
-<svg class="sx-bob" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg>
+</div>
+<div class="d3-centre">
+<sc-if value="{{estPC}}" hint-placeholder-val="{{ false }}"><div class="d3-onglets" role="tablist" aria-label="Écran de la démo"><sc-for list="{{ongletsDemo}}" as="od" hint-placeholder-count="2"><button type="button" role="tab" onClick="{{od.choisir}}" aria-selected="{{od.actif}}" class="d3-onglet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{od.icone}}"></path></svg>{{od.label}}</button></sc-for></div></sc-if>
+<svg class="sx-bob d3-fleche" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg>
 
-<div class="{{vueClasse}}" style="width: 100%; display: flex; justify-content: center">
+<div class="{{vueClasse}} d3-cli" style="width: 100%; display: flex; justify-content: center">
 <div class="cli-cadre" style="width: 300px; max-width: 100%; height: 620px; border-radius: 42px; background: #101010; padding: 5px; box-sizing: border-box; box-shadow: 0 24px 48px rgba(0,0,0,.18); flex: none; display: flex; flex-direction: column">
 <div class="cli-barre" aria-hidden="true"><span></span><span></span><span></span><b>{{nomResto}} · commande en ligne</b></div>
 <div class="{{theme.classe}} cli-ecran" style="flex: 1; min-height: 0; border-radius: 37px; background: var(--f); overflow: hidden; display: flex; flex-direction: column; text-align: left; font-family: var(--fc); color: var(--i)">
@@ -977,11 +1004,11 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 
-<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #5C5C5C; font-size: 14px; font-weight: 600">
+<div class="d3-legende" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #5C5C5C; font-size: 14px; font-weight: 600">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5C5C5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg>
 <span>Côté comptoir : l'espace commerçant de votre équipe</span>
 </div>
-<div class="{{vueClasse}}" style="width: 100%; display: flex; justify-content: center">
+<div class="{{vueClasse}} d3-pro" style="width: 100%; display: flex; justify-content: center">
 
 <div class="pro-cadre" style="width: 100%; max-width: 980px; background: #101010; border-radius: 28px; padding: 14px; box-sizing: border-box; box-shadow: 0 24px 48px rgba(0,0,0,.18)">
 <div class="pro-ecran" style="background: #EBE5DA; border-radius: 16px; overflow: hidden; min-height: 560px; display: flex; flex-direction: column; text-align: left; font-family: 'DM Sans', Inter, sans-serif; color: #1D2A24">
@@ -994,7 +1021,7 @@ html{scroll-behavior:smooth}
 <sc-if value="{{connecte}}" hint-placeholder-val="{{ true }}">
 <button type="button" class="pro-moi" onClick="{{deconnecter}}" style="border: 0; background: #2A3A32; color: #FFFFFF; cursor: pointer; font: inherit; font-size: 13px; padding: 5px 12px 5px 5px; border-radius: 99px; display: flex; gap: 8px; align-items: center"><span style="{{moi.pastille}}">{{moi.initiale}}</span>{{moi.nom}} · {{moi.role}} <span class="pro-changer" style="color: #C9D3CC">(changer)</span></button>
 </sc-if>
-<a class="pro-client" href="#demo" style="border: 1px solid #3A4A42; color: #FFFFFF; font-weight: 700; font-size: 13px; text-decoration: none; padding: 8px 12px; border-radius: 10px">Côté client</a>
+<a class="pro-client" href="#demo" onClick="{{versClient}}" style="border: 1px solid #3A4A42; color: #FFFFFF; font-weight: 700; font-size: 13px; text-decoration: none; padding: 8px 12px; border-radius: 10px">Côté client</a>
 </div>
 </div>
 
@@ -1395,8 +1422,9 @@ html{scroll-behavior:smooth}
 <a href="#inscription" style="background: {{accent}}; color: {{accentTexte}}; font-weight: 700; font-size: 17px; text-decoration: none; padding: 16px 24px; border-radius: 8px">{{libelleCtaFin}}</a>
 </div>
 </sc-if>
+</div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center">
+<div class="d3-pied" style="display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center">
 <span style="font-size: 13px; color: #6B6B6B">Pizzeria témoin : carte, commandes, équipe et chiffres d'exemple. Écrans fidèles à SunStair Studio.</span>
 <button type="button" onClick="{{recommencer}}" style="border: 0; background: transparent; font: inherit; font-size: 14px; color: #5C5C5C; text-decoration: underline; cursor: pointer; padding: 10px">Recommencer la démo</button>
 </div>
@@ -1967,6 +1995,7 @@ const placer = (src, paye) => {
 const items = dans.map((p) => [p.id, q(p.id)]);
 const v = Object.assign({}, st.vendus); items.forEach(([id, n]) => { v[id] = (v[id] || 0) + n; });
 set({ ecran: 'suivi', smsFenetre: false, derniere: Object.assign({}, st.qte), qte: {}, vendus: v, commande: { statut: 'nouvelle', heure: heureEff, items, ck: {}, src, paye: !!paye }, payFenetre: false, onglet: 'cmd', moi: st.moi || 's1' });
+setTimeout(() => { try { if (document.querySelector('.demo-3col')) set({ ongletDemo: 'equipe' }); } catch (e) {} }, 1800);
 };
 const H0 = [['Lundi', false, ''], ['Mardi', true, '11 h 30 – 14 h · 18 h – 22 h'], ['Mercredi', true, '11 h 30 – 14 h · 18 h – 22 h'], ['Jeudi', true, '11 h 30 – 14 h · 18 h – 22 h'], ['Vendredi', true, '11 h 30 – 14 h · 18 h – 22 h 30'], ['Samedi', true, '18 h – 22 h 30'], ['Dimanche', true, '18 h – 22 h']];
 const HOR = st.infH || H0.map(([j, o, h]) => ({ j, o, h }));
@@ -2011,6 +2040,7 @@ const statuer = (id, vers) => () => {
 if (id === 'demo') {
 const gagne = vers === 'prete' && !fini;
 set({ commande: Object.assign({}, cmd, { statut: vers }), tampons: gagne ? Math.min(10, st.tampons + 1) : st.tampons });
+if (gagne) setTimeout(() => { try { if (document.querySelector('.demo-3col')) set({ ongletDemo: 'client' }); } catch (e) {} }, 1400);
 } else {
 set({ autres: st.autres.map((o) => o.id === id ? Object.assign({}, o, { statut: vers }) : o) });
 }
@@ -2294,6 +2324,9 @@ resaCreneaux: ['19:00', '19:30', '20:00', '20:30', '21:00'].map((h) => ({ label:
 resaPret: !!st.resaH && !st.resaOk, resaPasPret: !st.resaH,
 resaValider: () => { if (st.resaH) set({ resaOk: true }); },
 resaOk: !!st.resaOk, resaTexte: 'Table pour ' + st.resaN + (st.resaN > 1 ? ' personnes' : ' personne') + ' ce soir à ' + hTxt(st.resaH || '19:00') + '. Un SMS de confirmation vous est envoyé.',
+demoClasse: (function () { try { return matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)').matches ? 'demo-3col ' + (st.ongletDemo === 'equipe' ? 'd3-vue-equipe' : 'd3-vue-client') : ''; } catch (e) { return ''; } })(),
+ongletsDemo: [['client', "Appli du client", 'M7 2h10v20H7zM11 18h2'], ['equipe', "Espace de l'équipe", 'M3 5h18v14H3zM3 9h18']].map(([id, label, icone]) => ({ label, icone, actif: (st.ongletDemo || 'client') === id ? 'true' : 'false', choisir: () => set({ ongletDemo: id }) })),
+versClient: () => set({ ongletDemo: 'client' }),
 etapesDemo: [
 { label: '1. Parcourez la carte', style: pill(etat === 0, etat > 0) },
 { label: '2. Envoyez la commande', style: pill(etat === 1, etat > 1) },
