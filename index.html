@@ -538,7 +538,8 @@ html{scroll-behavior:smooth}
 .demo-3col .d3-fleche,.demo-3col .d3-legende{display:none !important}
 .d3-vue-client .d3-pro,.d3-vue-equipe .d3-cli{display:none !important}
 
-.vue-pc .cli-cadre{width:min(1180px,100%) !important;height:680px !important}
+.vue-pc .cli-cadre{width:min(1040px,100%) !important;height:auto !important;aspect-ratio:16/10;min-height:0 !important;max-height:calc(100vh - 140px);overflow:hidden}
+.vue-pc .cli-cadre{container-type:inline-size}@container (max-width:980px){.vue-pc .cli-zone:has(.ecr-carte){grid-template-columns:minmax(0,1fr) 240px !important;gap:14px !important;padding:12px 14px 14px !important}.vue-pc .ecr-carte{grid-template-columns:120px repeat(2,minmax(0,1fr)) !important;column-gap:12px !important}}@container (max-width:720px){.vue-pc .cli-zone:has(.ecr-carte){grid-template-columns:minmax(0,1fr) 210px !important}.vue-pc .ecr-carte{grid-template-columns:104px repeat(2,minmax(0,1fr)) !important}}
 .vue-pc .cli-nav{order:-1;position:relative;left:auto;bottom:auto;transform:none;width:auto !important;border-radius:0;border:0 !important;border-bottom:1px solid rgba(255,255,255,.25) !important;display:flex !important;justify-content:center;gap:6px;padding:8px 12px !important}
 .vue-pc .cli-nav button{flex-direction:row !important;gap:7px !important;padding:8px 16px !important;font-size:14px !important}
 .vue-pc .cli-zone{padding-bottom:18px}

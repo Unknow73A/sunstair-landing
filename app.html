@@ -3853,7 +3853,7 @@ setTimeout(function(){
 },180);
 
 (function(){
-var MQ=matchMedia('(min-width:900px)');function W(){return document.body.classList.contains('appmode')&&MQ.matches}
+var MQ=matchMedia('(min-width:700px)');function W(){return document.body.classList.contains('appmode')&&MQ.matches}
 var tir=false,last=W();
 var vc=V.carte;V.carte=function(){var h=vc.apply(this,arguments);if(!W()||U.pro||U.tool)return h;
  return '<div class="pcw"><nav class="pcr" aria-label="Rayons"><b>Rayons</b></nav><div class="pcm">'+h+'</div></div>'};
@@ -3929,15 +3929,15 @@ body.rdvmode #bAtj{order:1;background:#e6b84a!important;color:#16120a!important;
 
 
 <style id="site-pc">
-@media(min-width:900px){
+@media(min-width:700px){
 body.appmode .ph{display:flex;flex-direction:column;position:relative}
 body.appmode .nav{order:-1;flex:0 0 56px;border-top:0;border-bottom:1px solid var(--line);justify-content:flex-end;align-items:center;gap:2px;padding:0 20px;margin:0!important;border-radius:0!important;box-shadow:none!important}
-body.appmode .nav::before{content:attr(data-nom);margin-right:auto;font-weight:800;font-size:17px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:240px}
+body.appmode .nav::before{content:attr(data-nom);margin-right:auto;font-weight:800;font-size:17px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:180px}
 body.appmode .nav [data-go=order]{display:none}
 body.appmode .nav button{flex:0 0 auto;max-width:none;flex-direction:row;gap:7px;height:38px;padding:0 12px;border-radius:10px;font-size:13.5px;cursor:pointer;transition:background-color .15s}
 body.appmode .nav button:hover{background:color-mix(in srgb,var(--acc) 8%,transparent);color:var(--ink)}
 body.appmode .nav button.on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink)}
-body.appmode .pcs{position:absolute;top:9px;left:max(250px,calc(50% - 230px));width:min(340px,calc(100% - 640px));height:38px;z-index:5;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--mute)}
+body.appmode .pcs{position:absolute;top:9px;left:max(200px,calc(50% - 230px));width:min(340px,calc(100% - 560px));height:38px;z-index:5;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--mute)}
 body.appmode .pcs input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:13.5px;color:var(--ink);height:100%;outline:none}
 body.appmode .pcs:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
 body.appmode .pcs button{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;padding:0 4px}
@@ -3990,7 +3990,7 @@ body.appmode .pcd .in{flex:1;overflow:auto;padding:12px 16px}body.appmode .pcd .
 body.appmode .pcd .in [data-act=sendorder]{display:none}
 body.appmode .pcd .ft{padding:10px 16px;border-top:1px solid var(--line)}body.appmode .pcd .ft button{width:100%;height:44px;border:0;border-radius:10px;background:var(--acc);color:var(--onacc,#fff);font-weight:800;font-size:14.5px;cursor:pointer}
 }
-@media(min-width:900px) and (prefers-reduced-motion:reduce){body.appmode .nav button,body.appmode .pcm .it{transition:none}}
+@media(min-width:700px) and (prefers-reduced-motion:reduce){body.appmode .nav button,body.appmode .pcm .it{transition:none}}
 </style>
 </body>
 </html>

@@ -76,6 +76,28 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 .faq-q p{margin:8px 0 0}.faq-q:last-of-type{border-bottom:0}
 .faq-q summary:focus-visible{outline:3px solid #101010;outline-offset:3px;border-radius:4px}
 @media (min-width:760px){.tarifs-f{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+
+.d3-g,.d3-c{display:contents}.d3-tabs{display:none}
+#essayer .w.d3{max-width:min(1500px,100%);display:grid;grid-template-columns:250px minmax(0,1fr) 230px;column-gap:26px;align-items:start;position:relative}
+#essayer .w.d3>h2,#essayer .w.d3>.intro{grid-column:1/-1}
+#essayer .w.d3 .d3-g{display:flex;flex-direction:column;gap:16px;grid-column:1;grid-row:3;background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:18px;text-align:left}
+#essayer .w.d3 .d3-g>.row{flex-direction:column;align-items:stretch;justify-content:flex-start;margin:0;gap:8px}
+#essayer .w.d3 .d3-g input[type=text]{width:100%;box-sizing:border-box}
+#essayer .w.d3 #perso .row{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;margin:0 0 12px}
+#essayer .w.d3 #choix-app{flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;margin:0!important}
+#essayer .w.d3 #choix-app>div{flex-wrap:wrap;border-radius:14px!important}
+#essayer .w.d3 .d3-c{display:block;grid-column:2;grid-row:3;min-width:0}
+#essayer .w.d3 .d3-steps{position:absolute;right:0;width:230px;box-sizing:border-box;background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:left;margin:0}
+#essayer .w.d3 .d3-steps .lb{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5c5c5c;margin-bottom:2px}
+#essayer .w.d3 .d3-steps .step{text-align:left;background:#fff;border:1px solid #d6d6d6}
+#essayer .w.d3 .d3-steps .step:hover{border-color:#101010}
+#essayer .w.d3 .d3-tabs{display:flex;gap:4px;margin:0 auto 18px;background:#fff;border:1px solid #d6d6d6;border-radius:999px;padding:4px;width:max-content}
+#essayer .w.d3 .d3-tabs button{font:inherit;font-size:15px;font-weight:700;border:0;background:none;color:#3d3d3d;padding:11px 20px;border-radius:999px;cursor:pointer}
+#essayer .w.d3 .d3-tabs button[aria-selected=true]{background:#101010;color:#fff}
+#essayer .w.d3 .d3-tabs button:focus-visible,#essayer .w.d3 .d3-steps .step:focus-visible{outline:3px solid #101010;outline-offset:2px}
+#essayer .w.d3 .d3-c>.cap:first-of-type{margin-top:0}
+#essayer .w.d3.d3-eq #phone,#essayer .w.d3.d3-eq .d3-c>.cap:not(#cap-tab){display:none!important}
+#essayer .w.d3.d3-cli #tablet,#essayer .w.d3.d3-cli #cap-tab{display:none!important}
 #phone.pc .barre{height:24px;font-size:10.5px}#phone.pc .barre span{width:8px;height:8px}#phone.pc .barre b{padding:2px 10px}
 </style>
 </head><body>
@@ -91,11 +113,12 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 </section>
 <section class="g" id="essayer"><div class="w">
 <h2>Essayez par vous-même</h2>
-<p class="intro">Voici <b>Épicerie Atlas</b>, un magasin fictif fait avec SunStair Studio. En haut, l’appli de vos clients. En dessous, l’espace de votre équipe. Tout est cliquable.</p>
+<p class="intro">Voici <b>Épicerie Atlas</b>, un magasin fictif fait avec SunStair Studio. Vous y trouvez l’appli de vos clients et l’espace de votre équipe. Tout est cliquable.</p>
 
+<div class="d3-g">
 <label class="row" for="demo-nom">Voyez-la à votre nom :
 <input id="demo-nom" type="text" maxlength="28" placeholder="Nom de votre magasin"></label>
-<div class="row" role="group" aria-label="Étapes de la démo"><div class="lb">Suivez une commande</div>
+<div class="row d3-steps" role="group" aria-label="Étapes de la démo"><div class="lb">Suivez une commande</div>
 <button class="step" data-step="1"><span>1</span>Les rayons</button>
 <button class="step" data-step="2"><span>2</span>Jour et créneau</button>
 <button class="step" data-step="3"><span>3</span>Côté magasin</button></div>
@@ -116,12 +139,14 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 </div>
 
 <div id="choix-app" role="group" aria-label="Voir la démo sur" hidden style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:8px 0 14px"><span style="font-size:14px;font-weight:600;color:#3D3D3D">Voir la démo sur :</span><div style="display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:#FFFFFF;border:1px solid #D6D6D6"><button type="button" data-app="tel" aria-pressed="false" class="app-b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2"/></svg>Mobile</button><button type="button" data-app="pli" aria-pressed="false" class="app-b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM12 4v16"/></svg>Pliant</button><button type="button" data-app="tab" aria-pressed="false" class="app-b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4zM11 18h2"/></svg>Tablette</button><button type="button" data-app="pc" aria-pressed="false" class="app-b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>PC</button></div></div>
+</div><div class="d3-c"><div class="d3-tabs" role="tablist" aria-label="Partie de la démo"><button type="button" role="tab" data-d3="cli" aria-selected="true">Appli du client</button><button type="button" role="tab" data-d3="eq" aria-selected="false">Espace de l’équipe</button></div>
 <p id="demo-ko">La démo ne peut pas s’ouvrir ici : ce navigateur bloque la mémoire locale dont elle a besoin.</p><div class="cap">L’appli de vos clients<small>Ajoutez des produits, choisissez un créneau, envoyez.</small></div>
 <div class="phone" id="phone"><div class="barre" aria-hidden="true"><span></span><span></span><span></span><b id="barre-nom">epicerie-atlas.fr</b></div><iframe id="fc" title="Appli client de démo" src="app.html"></iframe></div>
 
 <div class="cap" id="cap-tab"><span id="cap-t">La tablette de votre équipe</span><small>La commande arrive ici. Passez-la « En préparation », puis « Prête ».</small></div>
 <div class="tablet wait" id="tablet"><iframe id="fm" title="Espace commerçant de démo" src="about:blank"></iframe><div class="voile" aria-hidden="true">Ouverture de l’espace de l’équipe…</div></div>
 <p class="hint">Démo fictive : aucune commande n’est envoyée à un vrai magasin.</p>
+</div>
 </div></section><section><h2>Ce qui change pour vos clients</h2>
 <div class="card"><b>Ils commandent quand ils veulent</b><p>Le soir sur le canapé, pour demain ou pour la semaine. Jusqu’à 6 jours à l’avance.</p></div>
 <div class="card"><b>Ils voient ce qui reste</b><p>Chaque créneau affiche « libre », « presque plein » ou « complet ». Pas de mauvaise surprise.</p></div>
@@ -218,7 +243,11 @@ setInterval(()=>{let S,V;try{S=JSON.parse(localStorage.getItem(KEY));V=JSON.pars
   ((V&&V.orders&&V.orders.length)?V.orders:(D.orders||[])).forEach(o=>{const was=vuPrete[o.id];vuPrete[o.id]=o.st;if(pretInit&&o.st==='Prête'&&was&&was!=='Prête')smsPrete(o,D.name)});pretInit=true},800);
 const q=(s)=>fc.contentDocument.querySelector(s);
 async function tap(s){const n=typeof s==='string'?q(s):s;if(n){n.click();await sleep(180)}return !!n}
-document.querySelectorAll('[data-step]').forEach(b=>b.onclick=async()=>{const s=b.dataset.step,doc=()=>fc.contentDocument;
+function d3tab(t){const w=document.querySelector('#essayer .w');w.classList.toggle('d3-cli',t==='cli');w.classList.toggle('d3-eq',t==='eq');document.querySelectorAll('[data-d3]').forEach(x=>x.setAttribute('aria-selected',x.dataset.d3===t?'true':'false'));fit()}
+document.querySelectorAll('[data-d3]').forEach(b=>b.onclick=()=>d3tab(b.dataset.d3));
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=async()=>{const s=b.dataset.step,doc=()=>fc.contentDocument,d3=document.querySelector('#essayer .w.d3');
+  if(d3)d3tab(s==='3'?'eq':'cli');
+  if(s==='3'&&d3){document.querySelector('.d3-tabs').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(s==='3'){document.getElementById('cap-tab').scrollIntoView({behavior:'smooth',block:'start'});return}
   document.getElementById('phone').scrollIntoView({behavior:'smooth',block:'center'});
   await tap('nav [data-go="carte"]');
@@ -228,9 +257,9 @@ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=async()=>{const s=
 const PLI='(min-width: 641px) and (max-width: 960px) and (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) and (pointer: coarse), (horizontal-viewport-segments: 2)';
 function autoVue(){const w=document.documentElement.clientWidth;try{if(w<=640)return 'tel';if(matchMedia(PLI).matches)return 'pli';if(w>=1100&&matchMedia('(hover: hover) and (pointer: fine)').matches)return 'pc'}catch(e){}return ''}
 let choix='pc';document.querySelectorAll('.app-b').forEach(b=>b.onclick=()=>{choix=b.dataset.app;fit()});
-function fit(){const av=autoVue(),ch=av==='pc'?choix:'';vue=ch?(ch==='tab'?'':ch):av;const ca=document.getElementById('choix-app');ca.hidden=!ch;ca.querySelectorAll('.app-b').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===ch?'true':'false'));const cw=document.documentElement.clientWidth,H=innerHeight,ph=document.getElementById('phone'),tb=document.getElementById('tablet');
-  // côté client : 300 × 620 (téléphone), 600 × 620 (pliant ouvert), 960 × 560 (ordinateur, site web)
-  const c=ch==='tab'?{w:540,h:700,r:30,ri:'20px',p:'10px'}:vue==='pli'?{w:600,h:620,r:30,ri:'22px',p:'5px'}:vue==='pc'?{w:Math.min(960,cw-40),h:560,r:12,ri:'0 0 8px 8px',p:'0 5px 5px'}:{w:300,h:620,r:42,ri:'37px',p:'5px'};
+function fit(){const av=autoVue(),ch=av==='pc'?choix:'';const W3=document.querySelector('#essayer .w');W3.classList.toggle('d3',av==='pc');if(av==='pc'&&!W3.classList.contains('d3-eq'))W3.classList.add('d3-cli');const D3=document.querySelector('.d3-c');const pw=Math.min(960,av==='pc'&&D3?D3.clientWidth:document.documentElement.clientWidth-40);vue=ch?(ch==='tab'?'':ch):av;const ca=document.getElementById('choix-app');ca.hidden=!ch;ca.querySelectorAll('.app-b').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===ch?'true':'false'));const cw=document.documentElement.clientWidth,H=innerHeight,ph=document.getElementById('phone'),tb=document.getElementById('tablet');
+  // côté client : 300 × 620 (téléphone), 600 × 620 (pliant ouvert), 960 × 600, format 16:10 (ordinateur, site web)
+  const c=ch==='tab'?{w:540,h:700,r:30,ri:'20px',p:'10px'}:vue==='pli'?{w:600,h:620,r:30,ri:'22px',p:'5px'}:vue==='pc'?{w:pw,h:Math.round(pw/1.6),r:12,ri:'0 0 8px 8px',p:'0 5px 5px'}:{w:300,h:620,r:42,ri:'37px',p:'5px'};
   ph.className='phone'+(vue==='pc'?' pc':vue==='pli'?' pli':'');ph.style.cssText='width:'+c.w+'px;height:'+c.h+'px;border-radius:'+c.r+'px;padding:'+c.p+';background:'+(vue==='pc'?'#2a2a2a':'#101010')+';box-shadow:0 24px 48px rgba(0,0,0,.18);position:relative;margin:0 auto';
   ph.style.setProperty('--pad',vue==='pc'?'24px 5px 5px':'5px');ph.style.setProperty('--rin',c.ri);fc.style.cssText='border-radius:'+c.ri;
   try{fc.contentDocument.body.classList.toggle('appmode',vue==='pc')}catch(e){}
