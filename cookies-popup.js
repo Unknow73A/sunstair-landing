@@ -1,4 +1,5 @@
-/* SunStair : fenêtre d'information cookies (aucun traceur, donc rien à accepter). */
+/* SunStair : fenêtre d'information cookies (aucun traceur, donc rien à accepter).
+   Elle revient à chaque nouvelle ouverture du site (mémoire de session seulement). */
 (function () {
   var CLE = 'sunstair-cookies-vu';
   var css = '.ck-fond{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(16,16,16,.35)}' +
@@ -18,7 +19,7 @@
       '<p><b>Aucun cookie publicitaire, aucun suivi de vos visites.</b> Rien n\u2019est envoyé à Google ni à une autre société.</p>' +
       '<p>Votre navigateur garde seulement vos choix dans les démos et une copie du site pour l\u2019ouvrir sans internet. Ces données restent sur votre appareil.</p>' +
       '<div class="ck-b"><a class="ck-plus" href="cookies.html">En savoir plus</a><button type="button" class="ck-ok">J\u2019ai compris</button></div></div>';
-    function fermer() { try { localStorage.setItem(CLE, '1'); } catch (e) {} f.remove(); document.removeEventListener('keydown', esc); }
+    function fermer() { try { sessionStorage.setItem(CLE, '1'); } catch (e) {} f.remove(); document.removeEventListener('keydown', esc); }
     function esc(e) { if (e.key === 'Escape') fermer(); }
     f.querySelector('.ck-ok').addEventListener('click', fermer);
     f.addEventListener('click', function (e) { if (e.target === f) fermer(); });
@@ -32,6 +33,6 @@
     var a = e.target.closest && e.target.closest('a[href="cookies.html"]');
     if (a && !a.closest('.ck')) { e.preventDefault(); ouvrir(); }
   });
-  var vu = false; try { vu = localStorage.getItem(CLE) === '1'; } catch (e) {}
+  var vu = false; try { vu = sessionStorage.getItem(CLE) === '1'; } catch (e) {}
   if (!vu) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(ouvrir, 600); }); else setTimeout(ouvrir, 600); }
 })();
