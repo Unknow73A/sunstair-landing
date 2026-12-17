@@ -495,6 +495,8 @@ html{scroll-behavior:smooth}
 .pro-onglets .pro-ico{max-width:100%}
 .vue-pli .cli-cadre{width:600px !important;height:620px !important;border-radius:30px !important;position:relative}
 .vue-pli .cli-ecran{border-radius:22px !important}
+.vue-tab .cli-cadre{width:540px !important;height:700px !important;border-radius:30px !important;padding:10px !important}
+.vue-tab .cli-ecran{border-radius:20px !important}
 .vue-pli .cli-cadre::after{content:"";position:absolute;top:10px;bottom:10px;left:50%;width:2px;margin-left:-1px;background:linear-gradient(rgba(0,0,0,.25),rgba(255,255,255,.12),rgba(0,0,0,.25));pointer-events:none}
 .vue-pc .cli-cadre{width:940px !important;height:600px !important;border-radius:14px !important;padding:0 6px 6px !important;background:#2A2A2A !important}
 .vue-pc .cli-barre{display:flex;align-items:center;gap:7px;height:34px;flex:none;padding:0 8px;color:#BDBDBD;font-size:12px}
@@ -652,6 +654,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{estPC}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Voir la démo sur" class="choix-app" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px"><span style="font-size: 14px; font-weight: 600; color: #3D3D3D">Voir la démo sur :</span><div style="display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D6D6D6"><sc-for list="{{appareils}}" as="ap" hint-placeholder-count="4"><button type="button" onClick="{{ap.choisir}}" aria-pressed="{{ap.actif}}" style="{{ap.style}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ap.icone}}"></path></svg>{{ap.label}}</button></sc-for></div></div></sc-if>
 <svg class="sx-bob" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg>
 
 <div class="{{vueClasse}}" style="width: 100%; display: flex; justify-content: center">
@@ -2275,7 +2278,12 @@ moi: moiE ? { nom: moiE[0], role: moiE[1], initiale: moiE[0].charAt(0), pastille
 deconnecter: () => set({ moi: null }),
 equipe: Object.keys(EQUIPE).map((k) => ({ nom: EQUIPE[k][0], role: EQUIPE[k][1], initiale: EQUIPE[k][0].charAt(0), pastille: pastille(EQUIPE[k][3], 38), choisir: () => set({ moi: k }) })),
 titreOnglet: TABS[ongletPro],
-vueClasse: 'vue-' + (function () { var q = '(min-width: 1100px) and (hover: hover) and (pointer: fine)'; try { if (!window.__vueAuto) { window.__vueAuto = 1; matchMedia(q).addEventListener('change', function () { try { window.__dcComp && window.__dcComp.forceUpdate(); } catch (e) {} }); } return matchMedia(q).matches ? 'pc' : 'auto'; } catch (e) { return 'auto'; } })() + ' offre-' + offre,
+estPC: (function () { var q = '(min-width: 1100px) and (hover: hover) and (pointer: fine)'; try { if (!window.__vueAuto) { window.__vueAuto = 1; matchMedia(q).addEventListener('change', function () { try { window.__dcComp && window.__dcComp.forceUpdate(); } catch (e) {} }); } return matchMedia(q).matches; } catch (e) { return false; } })(),
+vueClasse: 'vue-' + (function () { var q = '(min-width: 1100px) and (hover: hover) and (pointer: fine)'; try { if (!matchMedia(q).matches) return 'auto'; var v = st.vueAppareil || 'pc'; return v === 'tab' ? 'auto vue-tab' : (['tel', 'pli', 'pc'].indexOf(v) >= 0 ? v : 'pc'); } catch (e) { return 'auto'; } })() + ' offre-' + offre,
+appareils: [['tel', 'Mobile', 'M7 2h10v20H7zM11 18h2'], ['pli', 'Pliant', 'M3 4h18v16H3zM12 4v16'], ['tab', 'Tablette', 'M4 3h16v18H4zM11 18h2'], ['pc', 'PC', 'M3 4h18v12H3zM8 20h8M12 16v4']].map(([id, label, icone]) => ({
+label, icone, choisir: () => set({ vueAppareil: id }), actif: (st.vueAppareil || 'pc') === id ? 'true' : 'false',
+style: 'display: inline-flex; gap: 6px; align-items: center; border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; ' + ((st.vueAppareil || 'pc') === id ? 'background: #101010; color: #FFFFFF' : 'background: transparent; color: #3D3D3D')
+})),
 vuesPro: [['auto', 'Téléphone + tablette', 'M8 3h8v18H8zM11 18h2'], ['tel', 'Tout sur smartphone', 'M7 2h10v20H7zM11 18h2'], ['pli', 'Pliant ouvert', 'M3 4h18v16H3zM12 4v16'], ['pc', 'Ordinateur', 'M3 4h18v12H3zM8 20h8M12 16v4']].map(([id, label, icone]) => ({
 label, icone, choisir: () => set({ vuePro: id }), actif: (st.vuePro || 'auto') === id ? 'true' : 'false',
 style: 'display: flex; gap: 6px; align-items: center; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; padding: 8px 13px; border-radius: 99px; ' + ((st.vuePro || 'auto') === id ? 'background: #101010; color: #FFFFFF' : 'background: transparent; color: #5C5C5C')
