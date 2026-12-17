@@ -798,6 +798,8 @@ const U={scr:'home',pro:false,ed:false,menu:false,sel:null,cart:{},slot:null,cov
 function applyTheme(){const t={...TH[D.th]||TH.moderne};if(D.dark&&!t.dk)Object.assign(t,DARK);const a=D.logoAcc&&D.acc?D.acc:t.acc;
  const v={bg:t.bg,card:t.card,line:t.line,ink:t.ink,mute:t.mute,acc:a,hero:t.hero,hink:t.hink,r:t.r+'px',f:t.f,hf:t.hf,hw:t.hw,tt:t.tt||'none'};for(const k in v)ph.style.setProperty('--'+k,v[k]);ph.classList.toggle('big',!!D.big);ph.classList.toggle('ed',U.ed);document.body.classList.toggle('nobar',!S.bar);$('bar').hidden=!S.bar}
 const M=()=>MT[D.mt];
+/* démo : créneaux toujours proches de l'heure actuelle (commande « instantanée ») */
+const liveSlots=()=>{const m=M();if(!m)return;const d=new Date();let t=d.getHours()*60+d.getMinutes()+10;t=Math.ceil(t/5)*5;const L=[];for(let i=0;i<8;i++){const x=Math.min(t+i*15,23*60+55);const v=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');if(!L.includes(v))L.push(v)}m.slots=L;return m};
 const eur=n=>(Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
 const hh=t=>t.replace(':','\u00a0h\u00a0');
 const T=(k,tag='span',st='')=>`<${tag} data-k="${k}" ${U.ed?'contenteditable="true" spellcheck="false"':''} style="${st}">${esc(D[k])}</${tag}>`;
@@ -830,7 +832,7 @@ ${L.map(x=>`<button type="button" class="it" data-item="${x.id}" ${x.off?'style=
 <p class="mu" style="margin:0;font-size:11.5px">Pastilles : les 14 allergènes (Gl gluten, La lait, Œ œufs, Fc fruits à coque…). Touchez un produit pour le détail.</p>
 ${U.ed?`<button class="btn2" type="button" data-act="additem">+ Ajouter un produit dans « ${m.cats[U.cat]} »</button>`:''}
 ${cartN()?'<div style="height:60px"></div>':''}</div>`};
-V.order=()=>{const m=M(),E=Object.entries(U.cart).filter(([,n])=>n>0);U.slot=U.slot||m.slots[2];return head('Ma commande','À emporter')+`<div class="pad" style="padding-top:0">
+V.order=()=>{const m=liveSlots()||M(),E=Object.entries(U.cart).filter(([,n])=>n>0);if(!m.slots.includes(U.slot))U.slot=m.slots[0];return head('Ma commande','À emporter')+`<div class="pad" style="padding-top:0">
 ${E.map(([id,n])=>{const x=D.items.find(i=>i.id===id);return x?`<div class="cd row" style="align-items:center"><span style="flex:1"><b>${esc(x.n)}</b><span class="mu" style="display:block">${itemPrice(x)}</span></span><button type="button" class="x" data-dec="${id}" aria-label="Retirer un">−</button><b style="width:22px;text-align:center">${n}</b><button type="button" class="x" data-inc="${id}" aria-label="Ajouter un">+</button></div>`:''}).join('')||'<p class="mu">Votre panier est vide.</p>'}
 <b>Heure de retrait</b><div class="g4">${m.slots.map(s=>`<button type="button" class="slot${U.slot===s?' on':''}" data-slot="${s}">${hh(s)}</button>`).join('')}</div>
 <label class="f">Prénom<input id="ow" value="Léa" autocomplete="given-name"></label>
@@ -2377,7 +2379,7 @@ setTimeout(function(){
   u=u.toLowerCase();const b=(u==='kg'||u==='l')?q:u==='g'?q/1000:u==='cl'?q/100:q/1000,t=b*k;if(!t)return '';return eur(p/t)+(u==='kg'||u==='g'?'/kg':'/L')};
  window.__sunUnit=UNIT;
  /* créneaux d'un jour : on retire ceux déjà passés (délai de préparation compris) */
- const daySlots=s=>{const L=(M().slots||[]).slice();if(dOff(s)>0)return L;const now=new Date(),min=now.getHours()*60+now.getMinutes()+(+(D.cfg&&D.cfg.prep)||0);return L.filter(x=>{const [h,mm]=String(x).split(':').map(Number);return h*60+(mm||0)>=min})};
+ const daySlots=s=>{liveSlots();const L=(M().slots||[]).slice();if(dOff(s)>0)return L;const now=new Date(),min=now.getHours()*60+now.getMinutes()+(+(D.cfg&&D.cfg.prep)||0);return L.filter(x=>{const [h,mm]=String(x).split(':').map(Number);return h*60+(mm||0)>=min})};
  const takenOn=(s,slot)=>{const cd=(ST().cday||{})[s];if(cd)return +cd[slot]||0;return s===SRV.today()?+((ST().counts||{})[slot]||0):0};
  const _rD=render;render=function(){
   if(MG()&&ON()&&!U.pro&&U.scr==='order'){const ds=[...Array(7)].map((_,i)=>dISO(i)).filter(s=>!dClosed(s)&&daySlots(s).length);if(!U.dday||!ds.includes(U.dday))U.dday=ds[0]||SRV.today();const sl=daySlots(U.dday);if(U.slot&&!sl.includes(U.slot))U.slot=sl[0]||null;if(!U.slot)U.slot=sl[0]||null}
