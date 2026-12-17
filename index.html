@@ -506,6 +506,31 @@ html{scroll-behavior:smooth}
 .vue-pc .cli-ecran{border-radius:0 0 9px 9px !important}
 .vue-pc .cli-zone>*{width:min(100%,560px);align-self:center;box-sizing:border-box}
 .vue-pc .cli-nav{left:50%;right:auto;width:min(calc(100% - 18px),540px) !important;transform:translateX(-50%)}
+.cli-filtres{display:contents}
+.vue-pc .cli-cadre{width:min(1180px,100%) !important;height:680px !important}
+.vue-pc .cli-nav{order:-1;position:relative;left:auto;bottom:auto;transform:none;width:auto !important;border-radius:0;border:0 !important;border-bottom:1px solid rgba(255,255,255,.25) !important;display:flex !important;justify-content:center;gap:6px;padding:8px 12px !important}
+.vue-pc .cli-nav button{flex-direction:row !important;gap:7px !important;padding:8px 16px !important;font-size:14px !important}
+.vue-pc .cli-zone{padding-bottom:18px}
+.vue-pc .cli-zone:has(.ecr-carte){display:grid !important;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start;padding:16px 18px 18px}
+.vue-pc .cli-zone:has(.ecr-carte)>*{width:auto;align-self:start}
+.vue-pc .ecr-carte{display:grid !important;grid-template-columns:150px repeat(3,minmax(0,1fr));column-gap:14px;row-gap:0 !important;padding:0 !important}
+.vue-pc .ecr-carte>*{grid-column:2 / -1;margin-bottom:14px}
+.vue-pc .ecr-carte>:first-child{grid-column:1 / -1}
+.vue-pc .ecr-carte>.cli-filtres{display:flex;flex-direction:column;gap:12px;grid-column:1;grid-row:2 / span 40}
+.vue-pc .cli-filtres>div{flex-direction:column;align-items:stretch}
+.vue-pc .cli-filtres button{text-align:left}
+.vue-pc .ecr-carte>.carte-fond,.vue-pc .ecr-carte>div[style*="padding: 7px"]{grid-column:auto;flex-direction:column !important;align-items:stretch !important;padding:0 !important;min-height:0 !important;background:#FFFFFF !important;border:0 !important;border-radius:12px !important;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.14);--i:#1A1A1A;--m:#555555;--l:#D6D6D6;color:#1A1A1A;text-shadow:none}
+.vue-pc .carte-fond>img{position:static !important;height:118px !important;order:-1}
+.vue-pc .carte-fond>span{display:none}
+.vue-pc .ecr-carte>div>button:first-of-type{flex-direction:column;padding:10px 12px 4px !important;color:#1A1A1A !important}
+.vue-pc .ecr-carte>div>button:first-of-type>img{width:calc(100% + 24px) !important;height:118px !important;margin:-10px -12px 4px;border-radius:0 !important}
+.vue-pc .ecr-carte>div>button.x-cmd{align-self:flex-end !important;margin:0 12px 12px;width:auto !important;padding:0 14px !important;height:32px !important}
+.vue-pc .ecr-carte>div>button.x-cmd::after{content:" Ajouter";font-size:14px}
+.vue-pc .cli-vers-panier{display:none !important}
+.vue-pc .ecr-panier{background:#FFFFFF;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:16px !important;--i:#1A1A1A;--m:#555555;--c:#FFFFFF;--l:#D6D6D6;--bd:1px solid #E2E2E2;color:#1A1A1A;text-shadow:none}
+.vue-pc .cli-zone:has(.ecr-carte)>.ecr-panier{grid-column:2;grid-row:1}
+.vue-pc .cli-zone:has(.ecr-carte)>.ecr-carte{grid-column:1;grid-row:1}
+
 .fond-photo{display:none}
 .th-teinte .fond-photo{display:block;position:absolute;inset:0;z-index:-1}
 .th-teinte{text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -690,12 +715,13 @@ html{scroll-behavior:smooth}
 </sc-if>
 
 <sc-if value="{{ecranCarte}}" hint-placeholder-val="{{ false }}">
-<div class="sx-in" style="padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div class="sx-in ecr-carte" style="padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; gap: 10px; align-items: center">
 <span style="width: 34px; height: 34px; border-radius: 4px; background: var(--p); color: #FFFFFF; font-family: var(--ft); font-weight: var(--fw); font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; {{logoStyle}}" role="img" aria-label="Logo {{nomResto}}">{{sigle}}</span>
 <div style="min-width: 0"><div style="font-size: 12px; color: var(--m); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{nomResto}}</div><div style="font-family: var(--ft); font-weight: var(--fw); font-size: 19px; text-transform: var(--tt)">La carte</div></div>
 </div>
-<div style="display: flex; gap: 5px; flex-wrap: wrap">
+<div class="cli-filtres">
+<div class="cli-cats" style="display: flex; gap: 5px; flex-wrap: wrap">
 <sc-for list="{{categories}}" as="c" hint-placeholder-count="5">
 <button type="button" onClick="{{c.ouvrir}}" style="{{c.style}}">{{c.nom}}</button>
 </sc-for>
@@ -704,6 +730,7 @@ html{scroll-behavior:smooth}
 <sc-for list="{{filtres}}" as="fl" hint-placeholder-count="4">
 <button type="button" onClick="{{fl.basculer}}" aria-pressed="{{fl.actif}}" style="{{fl.style}}">{{fl.nom}}</button>
 </sc-for>
+</div>
 </div>
 <sc-if value="{{carteVide}}" hint-placeholder-val="{{ false }}">
 <div style="font-size: 13px; color: var(--m); padding: 8px 0">Aucun produit avec ces filtres.</div>
@@ -727,9 +754,9 @@ html{scroll-behavior:smooth}
 </sc-if>
 </div>
 </sc-for>
-<div style="font-size: 12px; color: var(--m)">Pastilles : les 14 allergènes (Gl gluten, La lait, Œ œufs…). Touchez un produit pour le détail.</div>
+<div class="cli-note" style="font-size: 12px; color: var(--m)">Pastilles : les 14 allergènes (Gl gluten, La lait, Œ œufs…). Touchez un produit pour le détail.</div>
 <sc-if value="{{aPanier}}" hint-placeholder-val="{{ false }}">
-<button type="button" class="x-cmd" onClick="{{ouvrirPanier}}" style="position: sticky; bottom: 0; border: 0; outline: var(--anneau); outline-offset: 2px; background: var(--p); color: #FFFFFF; cursor: pointer; font: inherit; font-weight: 800; font-size: 13px; letter-spacing: .05em; text-transform: var(--tt); padding: 12px 0; border-radius: 2px; margin: 2px">Voir le panier · {{totalPrix}}</button>
+<button type="button" class="x-cmd cli-vers-panier" onClick="{{ouvrirPanier}}" style="position: sticky; bottom: 0; border: 0; outline: var(--anneau); outline-offset: 2px; background: var(--p); color: #FFFFFF; cursor: pointer; font: inherit; font-weight: 800; font-size: 13px; letter-spacing: .05em; text-transform: var(--tt); padding: 12px 0; border-radius: 2px; margin: 2px">Voir le panier · {{totalPrix}}</button>
 </sc-if>
 </div>
 </sc-if>
@@ -756,8 +783,8 @@ html{scroll-behavior:smooth}
 </div>
 </sc-if>
 
-<sc-if value="{{ecranPanier}}" hint-placeholder-val="{{ false }}">
-<div class="sx-in" style="padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<sc-if value="{{ecranPanierVu}}" hint-placeholder-val="{{ false }}">
+<div class="sx-in ecr-panier" style="padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <div style="display: flex; gap: 10px; align-items: center">
 <span style="width: 34px; height: 34px; border-radius: 4px; background: var(--p); color: #FFFFFF; font-family: var(--ft); font-weight: var(--fw); font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; {{logoStyle}}" role="img" aria-label="Logo {{nomResto}}">{{sigle}}</span>
 <div><div style="font-size: 12px; color: var(--m)">Ma commande</div><div style="font-family: var(--ft); font-weight: var(--fw); font-size: 19px; text-transform: var(--tt)">À emporter</div></div>
@@ -2112,7 +2139,7 @@ nbTampons: st.tampons,
 reste: Math.max(0, 10 - st.tampons),
 carteTampons: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(tampon),
 ecranAccueil: ecranActif === 'accueil', ecranCarte: ecranActif === 'carte', ecranFiche: ecranActif === 'fiche',
-ecranPanier: ecranActif === 'panier', ecranSuivi: ecranActif === 'suivi', ecranFidelite: ecranActif === 'fidelite', ecranInfos: ecranActif === 'infos',
+ecranPanier: ecranActif === 'panier', ecranPanierVu: ecranActif === 'panier' || (ecranActif === 'carte' && (st.vueAppareil || 'pc') === 'pc' && (function () { try { return matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)').matches; } catch (e) { return false; } })()), ecranSuivi: ecranActif === 'suivi', ecranFidelite: ecranActif === 'fidelite', ecranInfos: ecranActif === 'infos',
 titreLive: st.pause ? 'Commandes en pause · reprise dans 30 min' : heureEff ? 'Prête dans ' + st.delai + ' min · retrait à ' + hTxt(heureEff) : 'Complet ce soir',
 ouvrirCarte: () => set({ ecran: 'carte' }),
 ouvrirFormules: () => set({ ecran: 'carte', cat: 4 }),
@@ -2169,7 +2196,7 @@ styleCommander: 'border: 0; font: inherit; font-weight: 800; font-size: 13px; le
 commander: () => {
 if (!peutCommander) return;
 if (st.horsReseau) { if (st.smsOn) set({ smsFenetre: true }); return; }
-if (st.payOn && st.payMode === 'ligne') { set({ payFenetre: true }); return; }
+if (st.payOn && st.payMode === 'ligne') { set({ payFenetre: true }); setTimeout(() => { try { const d = document.querySelector('.cli-zone [aria-label="Paiement en ligne"]'); const z = d && d.closest('.cli-zone'); if (z) z.scrollTo({ top: z.scrollTop + d.getBoundingClientRect().bottom - z.getBoundingClientRect().bottom + 16, behavior: 'smooth' }); } catch (e) {} }, 80); return; }
 placer('app');
 },
 envoyerSms: () => { if (peutCommander) placer('sms'); },
