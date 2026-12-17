@@ -70,7 +70,7 @@ function make(v){
 function same(d,v){ return v.t===3? d.nodeType===3 : (d.nodeType===1&&d.localName===v.tag&&d.namespaceURI===v.ns); }
 function patch(el,v){
   var old=el.attributes, k;
-  for(var i=old.length-1;i>=0;i--){ k=old[i].name; if(!(k in v.a))el.removeAttribute(k); }
+  for(var i=old.length-1;i>=0;i--){ k=old[i].name; if(!(k in v.a)&&!(k==='open'&&el.localName==='details'))el.removeAttribute(k); }
   for(k in v.a)if(el.getAttribute(k)!==v.a[k])el.setAttribute(k,v.a[k]);
   el.__h=v.h; for(var e in v.h)listen(el,e);
   morph(el,v.ch);
