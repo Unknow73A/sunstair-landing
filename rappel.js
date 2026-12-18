@@ -4,7 +4,10 @@
 'use strict';
 if(typeof HTMLDialogElement==='undefined')return;
 var dlg=null, retour=null;
-var css='dialog.ss-rappel{font-family:Inter,system-ui,sans-serif;color:#101010;line-height:1.45;padding:0;border:0;background:#101010;border-radius:16px;width:min(360px,calc(100vw - 16px));max-width:none;max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;margin:0;position:fixed;inset:auto}'+
+var css='dialog.ss-rappel{font-family:Inter,system-ui,sans-serif;color:#101010;line-height:1.45;padding:0;border:0;background:#101010;border-radius:16px;width:min(360px,calc(100vw - 16px));max-width:none;max-height:calc(100vh - 16px);overflow:visible;margin:0;position:fixed;inset:auto}'+
+ 'dialog.ss-rappel::before{content:"";position:absolute;top:-8px;left:var(--px,50%);width:16px;height:16px;margin-left:-8px;background:#101010;transform:rotate(45deg);border-radius:3px}'+
+ 'dialog.ss-rappel.ss-haut::before{top:auto;bottom:-8px}'+
+ 'dialog.ss-rappel .ss-in{max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;border-radius:16px}'+
  'dialog.ss-rappel::backdrop{background:rgba(0,0,0,.25)}dialog.ss-rappel .ss-in{position:relative}'+
  /* version compacte : une seule colonne, textes plus petits */
  'dialog.ss-rappel .ss-in>*:not(.ss-x){margin:0!important;display:flex!important;flex-direction:column!important;gap:12px!important;padding:20px!important;border-radius:16px!important;box-shadow:0 14px 40px rgba(0,0,0,.35)}'+
@@ -20,10 +23,12 @@ var css='dialog.ss-rappel{font-family:Inter,system-ui,sans-serif;color:#101010;l
 /* place la fenêtre juste sous le bouton cliqué, alignée sur lui, sans sortir de l'écran */
 function placer(d,t){
   var r=t.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,vw=innerWidth,vh=innerHeight;
-  var left=Math.min(Math.max(8,r.right-w),vw-w-8), top=r.bottom+8;
-  if(top+h>vh-8)top=Math.max(8,r.top-h-8);
+  /* centrée sous le bouton, avec une petite pointe vers lui */
+  var left=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8), top=r.bottom+12, haut=false;
+  if(top+h>vh-8){top=Math.max(8,r.top-h-12);haut=true}
   if(top+h>vh-8)top=Math.max(8,vh-h-8);
   d.style.left=left+'px';d.style.top=top+'px';
+  d.style.setProperty('--px',Math.min(Math.max(20,r.left+r.width/2-left),w-20)+'px');d.classList.toggle('ss-haut',haut);
 }
 function creer(){
   var src=document.querySelector('#inscription'); if(!src)return null;
