@@ -355,7 +355,7 @@ function fit(){const av=autoVue(),ch=av==='pc'?choix:'';const W3=document.queryS
   const k=v+'|'+fm.clientWidth;if(fit.k&&fit.k!==k&&(ready&2))setTimeout(()=>{try{const b=fm.contentDocument.querySelector('#pro2 [data-ptab2].on,#pro2 [data-ptab2][aria-selected="true"]');b&&b.click()}catch(e){}},60);fit.k=k}
 document.querySelectorAll('[data-vers]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.vers).scrollIntoView({behavior:'smooth',block:'start'}));addEventListener('resize',fit);fit();
 </script><script>(function(){var b=document.querySelector('.vers-haut');if(!b)return;function m(){b.classList.toggle('cache',scrollY<400)}m();addEventListener('scroll',m,{passive:true});b.addEventListener('click',function(e){e.preventDefault();var d=!matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:d?'smooth':'auto'})})})();</script>
-<script src="lead-form.js"></script>
+<script src="lead-form.js"></script><script src="rappel.js"></script>
 <script>(function(){var b=document.getElementById('perso-btn'),z=document.getElementById('perso'),t=document.getElementById('perso-txt');if(!b||!z)return;b.addEventListener('click',function(){var o=z.hidden;z.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');t.textContent=o?'Masquer les options':'Personnaliser la démo : logo, style…'})})();</script>
 <script>if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 <script src="cookies-popup.js"></script>
