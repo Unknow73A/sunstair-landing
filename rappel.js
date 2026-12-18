@@ -23,8 +23,8 @@ var css='dialog.ss-rappel{font-family:Inter,system-ui,sans-serif;color:#101010;l
 /* place la fenêtre juste sous le bouton cliqué, alignée sur lui, sans sortir de l'écran */
 function placer(d,t){
   var r=t.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,vw=innerWidth,vh=innerHeight;
-  /* centrée sous le bouton, avec une petite pointe vers lui */
-  var left=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8), top=r.bottom+12, haut=false;
+  /* sous le bouton, alignée sur son bord gauche, avec une petite pointe vers lui */
+  var left=Math.min(Math.max(8,r.left-16),vw-w-8), top=r.bottom+12, haut=false;
   if(top+h>vh-8){top=Math.max(8,r.top-h-12);haut=true}
   if(top+h>vh-8)top=Math.max(8,vh-h-8);
   d.style.left=left+'px';d.style.top=top+'px';
