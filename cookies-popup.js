@@ -22,8 +22,10 @@
     function esc(e) { if (e.key === 'Escape') fermer(); }
     f.querySelector('.ck-ok').addEventListener('click', fermer);
     document.addEventListener('keydown', esc);
-    var sk = document.querySelector('.saut');
-    if (sk && sk.parentNode) sk.parentNode.insertBefore(f, sk.nextSibling); else document.body.insertBefore(f, document.body.firstChild);
+    /* Jamais dans #dc-root : le moteur de la page reconstruirait tout à chaque mise à jour. */
+    var sk = document.querySelector('.saut'), dr = document.getElementById('dc-root');
+    if (dr && dr.parentNode) dr.parentNode.insertBefore(f, dr.nextSibling);
+    else if (sk && sk.parentNode) sk.parentNode.insertBefore(f, sk.nextSibling); else document.body.insertBefore(f, document.body.firstChild);
     if (focus) f.querySelector('.ck-ok').focus();
   }
   window.SunStairCookies = ouvrir;
