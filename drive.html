@@ -112,7 +112,28 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 <style id="entete">header#top{font-family:Inter,system-ui,sans-serif;color:#101010;background:#fff}header#top a{color:inherit}header#top .sw{margin-left:0;font-size:13px}header#top nav.hnav a:hover{text-decoration:underline!important}
 @media (max-width:700px){header#top>div{padding:10px 16px !important;gap:8px 12px !important}header#top>div>a{order:1}header#top>div>div{order:2;gap:8px !important}header#top>div>div>a[href="#inscription"]{padding:10px 14px !important;font-size:14px !important}header#top nav.hnav{order:3;flex:1 1 100%;flex-wrap:nowrap !important;overflow-x:auto;gap:6px !important;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}header#top nav.hnav::-webkit-scrollbar{display:none}header#top nav.hnav a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #DADADA;border-radius:99px;font-size:14px;white-space:nowrap}}
 footer.pied{border-top:1px solid #E5E5E5;font-family:Inter,system-ui,sans-serif}footer.pied>div{max-width:1200px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:#5C5C5C;font-size:14px}footer.pied a{color:inherit}@media(min-width:701px){.hero2{padding-top:56px!important}.hero2 h1{font-size:60px;line-height:1.02;letter-spacing:-.035em;margin:10px 0 14px}.hero2 .hero-txt>.k{font-size:15px}.hero2 .hero-txt>p{font-size:20px;line-height:1.55;color:#3D3D3D}.hero2 .cta,.hero2 .cta2{font-size:17px;padding:16px 26px;border-radius:8px}.hero2 .chips{font-size:15px;gap:8px 20px}}
-header#top{border-bottom:1px solid #E5E5E5}</style></head><body>
+header#top{border-bottom:1px solid #E5E5E5}</style><style id="aligne">
+main>section:not(.hero2):not(#essayer){padding:96px max(24px,calc(50% - 600px))}
+#essayer{padding-top:64px;padding-bottom:72px}
+main h2{font-size:clamp(32px,4vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:8px 0 28px}
+#essayer h2{font-size:clamp(30px,3.6vw,42px)}
+main .k{font-size:15px}
+.hero2 h1{font-weight:800}.f p,.f li{font-size:16px!important;line-height:1.5}.f h3{font-size:22px}
+.dk2 h2{color:#fff}
+.card{padding:22px;border-radius:16px}.card b{font-size:18px;margin-bottom:6px}.card p{font-size:16px;line-height:1.5;color:#3D3D3D}.n{width:32px;height:32px;font-size:15px}
+#equipe ul{font-size:17px;columns:2;column-gap:40px}#equipe li{break-inside:avoid}
+.q b,.q summary{font-size:18px}.q p{font-size:16px}.q{padding:16px 0}
+.pil .lead{font-size:18px}
+.pb3-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pb3-c{background:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.pb3-c b{font-size:19px;line-height:1.25}.pb3-c p{margin:0;font-size:16px;line-height:1.5;color:#3D3D3D;flex:1}
+.pb3-ok{display:flex;gap:8px;align-items:flex-start;border-top:1px solid #E5E5E5;padding-top:12px;font-size:15px;font-weight:600;color:#1F5A43}.pb3-ok svg{flex:none;margin-top:2px}
+.pq{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.pq-t{font-size:18px;line-height:1.55;color:#3D3D3D;margin:0}
+.pq-b{background:#fff;border-radius:16px;padding:26px}.pq-b b{font-size:19px}.pq-b p{font-size:16px;line-height:1.5;color:#3D3D3D;margin:8px 0 0}
+@media(min-width:701px){.cartes4,.cartes3{display:grid;column-gap:16px;align-items:stretch}.cartes4{grid-template-columns:repeat(4,minmax(0,1fr))}.cartes3{grid-template-columns:repeat(3,minmax(0,1fr))}.cartes4>.k,.cartes4>h2,.cartes3>h2{grid-column:1/-1}.cartes4>h2,.cartes3>h2{margin-bottom:18px}}
+@media(max-width:700px){main>section:not(.hero2):not(#essayer){padding:72px 20px}main h2{font-size:32px}.hero2 h1{font-size:40px!important;line-height:1.05}.hero2 .hero-txt>p{font-size:20px!important;line-height:1.5}.pb3-g,.pq{grid-template-columns:1fr}#equipe ul{columns:1}}
+</style></head><body>
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header id="top" style="border-bottom: 1px solid #E5E5E5">
 <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between">
@@ -130,6 +151,7 @@ header#top{border-bottom:1px solid #E5E5E5}</style></head><body>
 </nav>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><div class="sw" role="group" aria-label="Type de commerce"><a href="index.html">Restaurant</a><span class="on" aria-current="page">Magasin</span></div><a href="#inscription" style="background: #FFC21A; color: #101010; font-weight: 600; font-size: 15px; text-decoration: none; padding: 11px 18px; border-radius: 8px">Être rappelé</a></div>
 </div>
+</header>
 <main id="contenu">
 <section class="hero2"><div class="hero-txt"><div class="k">Pour les supérettes, épiceries et primeurs · Annecy, Aix-les-Bains, Chambéry</div>
 <h1>Le drive de votre quartier, à votre nom.</h1>
@@ -138,7 +160,13 @@ header#top{border-bottom:1px solid #E5E5E5}</style></head><body>
 <div class="chips"><span>Places pilotes limitées</span><span>30 jours pour tester</span><span>Sans engagement pendant l’essai</span></div>
 </div><a href="#essayer" class="hero-tel" aria-label="Essayer la démo drive"><img src="images/drive-telephone.webp" width="600" height="1242" alt="Écran d’accueil de l’appli de démo : Épicerie Atlas, bouton Faire mes courses" fetchpriority="high"></a>
 </section>
-<section id="comment"><div class="k">Comment ça marche</div><h2>Quatre gestes, du panier au coffre.</h2>
+<section class="g pb3" id="probleme"><h2>Aujourd’hui, vos clients prennent l’habitude du drive ailleurs.</h2>
+<div class="pb3-g">
+<div class="pb3-c"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 8H6"/></svg><b>Le drive des grandes surfaces attire vos clients</b><p>Commander le soir et passer prendre ses sacs : vos clients en ont pris l’habitude ailleurs.</p><div class="pb3-ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5A43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg><span>Avec SunStair : le même confort, chez vous, à votre nom.</span></div></div>
+<div class="pb3-c"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><b>Les commandes arrivent par téléphone</b><p>Noter à la main, rappeler pour un produit manquant, retrouver qui a commandé quoi : tout ça prend du temps en plein service.</p><div class="pb3-ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5A43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg><span>Avec SunStair : la commande arrive complète, triée par rayon.</span></div></div>
+<div class="pb3-c"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 8l5 5M22 8l-5 5"/></svg><b>Sur une plateforme, le client n’est pas à vous</b><p>La plateforme garde le contact du client et prend une part de chaque commande.</p><div class="pb3-ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5A43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg><span>Avec SunStair : aucune commission, vos clients restent à vous.</span></div></div>
+</div></section>
+<section id="comment" class="cartes4"><div class="k">Comment ça marche</div><h2>Quatre gestes, du panier au coffre.</h2>
 <div class="card"><div class="n">1</div><b>Le client remplit son panier</b><p>Vos rayons, vos promos, le prix au kilo ou au litre sous chaque produit.</p></div>
 <div class="card"><div class="n">2</div><b>Il choisit son jour et son heure</b><p>Et ce qu’il préfère si un produit manque : le remplacer ou le retirer.</p></div>
 <div class="card"><div class="n">3</div><b>Vous préparez en une tournée</b><p>Tous les articles du moment, rangés par rayon : un seul passage dans le magasin.</p></div>
@@ -179,7 +207,7 @@ header#top{border-bottom:1px solid #E5E5E5}</style></head><body>
 <div class="tablet wait" id="tablet"><iframe id="fm" title="Espace commerçant de démo" src="about:blank"></iframe><div class="voile" aria-hidden="true">Ouverture de l’espace de l’équipe…</div></div>
 <p class="hint">Démo fictive : aucune commande n’est envoyée à un vrai magasin.</p>
 </div><div class="d3-d" hidden><div class="d3-prep"><b>Le préparateur de commande</b><small>Sur son téléphone, il voit les commandes à préparer et coche les produits en rayon.</small><div class="prep-tel" id="prep-tel"><iframe id="fp" title="Préparateur de commande (démo)" tabindex="0"></iframe><div class="voile" aria-hidden="true">Ouverture…</div></div></div></div>
-</div></section><section><h2>Ce qui change pour vos clients</h2>
+</div></section><section id="clients" class="cartes3"><h2>Ce qui change pour vos clients</h2>
 <div class="card"><b>Ils commandent quand ils veulent</b><p>Le soir sur le canapé, pour demain ou pour la semaine. Jusqu’à 6 jours à l’avance.</p></div>
 <div class="card"><b>Ils voient ce qui reste</b><p>Chaque créneau affiche « libre », « presque plein » ou « complet ». Pas de mauvaise surprise.</p></div>
 <div class="card"><b>Ils n’attendent pas</b><p>Garés sur une place drive, ils touchent « Je suis arrivé » et donnent son numéro. Vous apportez les sacs.</p></div></section>
@@ -191,6 +219,8 @@ header#top{border-bottom:1px solid #E5E5E5}</style></head><body>
 <div class="tarifs-f"><div class="f"><h3>Drive</h3><div class="pr">2 490 € <small>création</small></div><div style="font-weight:700">+ 119 € par mois</div><p style="font-size:14px;margin-top:6px">Jusqu’à 500 produits. Appli à votre nom, créneaux, « Je suis arrivé », espace drive.</p></div>
 <div class="f"><h3>Drive Complet</h3><div class="pr">3 490 € <small>création</small></div><div style="font-weight:700">+ 169 € par mois</div><p style="font-size:14px;margin-top:6px">Jusqu’à 1 500 produits. Fiche Google à jour et tracts promo compris.</p></div></div>
 <p style="font-size:13px;color:#5c5c5c;margin-top:10px">Au-delà : +10 € par mois par tranche de 250 produits. Abonnement 12 mois. TVA non applicable, art. 293 B du CGI.</p></section>
+<section class="g" id="pourqui"><div class="pq"><div><div class="k">Pour qui</div><h2>Les commerces de proximité qui veulent leur drive.</h2><p class="pq-t">Supérettes, épiceries, primeurs, épiceries du monde. En priorité ceux dont les clients commandent déjà par téléphone ou par message, et qui veulent leur proposer un vrai drive à leur nom.</p></div>
+<div class="pq-b"><b>Un créateur d’applis local, qui se déplace</b><p>Je travaille seul, entre Annecy, Aix-les-Bains et Chambéry. Je viens chez vous, je règle l’appli avec vous, et c’est moi que vous appelez s’il y a un souci.</p></div></div></section>
 <section class="pil" id="pilote"><div class="k">Le programme pilote</div>
 <h2>30 jours pour voir, avec vos vrais clients.</h2>
 <p class="lead">Places limitées. Je mets tout en place dans votre magasin, vous testez 30 jours, et on regarde ensemble les commandes reçues.</p>
