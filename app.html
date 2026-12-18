@@ -948,7 +948,7 @@ function render(){applyTheme();const k=U.pro?'pro':U.tool||U.scr;scr.innerHTML=(
  nav.innerHTML=U.tool?`<button type="button" data-act="closetool" class="on">${ic('home')}Retour à l’appli</button>`:navHtml();$('bPro').setAttribute('aria-pressed',U.pro);$('bEd').setAttribute('aria-pressed',U.ed);bindLogo()}
 function go(s){U.scr=s;U.tool=null;U.sel=null;U.menu=false;render();scr.scrollTop=0}
 let tt;function toast(m){ph.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;ph.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2800)}
-function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.22].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.0001,A.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,A.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+t+.18);o.start(A.currentTime+t);o.stop(A.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
+function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.22].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.0001,A.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,A.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+t+.18);o.start(A.currentTime+t);o.stop(A.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate([120,60,120])}catch(e){}}
 /* ---------- appui long sur le logo ---------- */
 function bindLogo(){ph.querySelectorAll('#logo').forEach(l=>{let t;const st=()=>{t=setTimeout(()=>{t=null;U.menu=true;render()},600)},en=()=>{clearTimeout(t)};l.onpointerdown=st;l.onpointerup=en;l.onpointerleave=en;l.oncontextmenu=e=>e.preventDefault();l.onclick=()=>{if(!S.bar)return;U.menu=true;render()};l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();U.menu=true;render()}}})}
 /* ---------- photos et logo ---------- */
@@ -1727,7 +1727,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#pro2 [data-ped]
  if(d.pdel){D.resa.forEach(r=>{if(r.table===t.id)r.table=null});D.tables=D.tables.filter(x=>x!==t);PR.selT=null;save();pRender();ptoast('Table '+t.n+' retirée');return}});
 
 /* ---------- fluidité : transitions, glisser entre onglets, code au clavier, retour d'appui ---------- */
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(7)}catch(e){}};
+const buzz=()=>{try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate(7)}catch(e){}};
 let pLastTab=null;
 const _pRender2=pRender;
 pRender=function(){if(!PR.who&&S.proWho&&D.staff&&D.staff.some(x=>x.id===S.proWho))PR.who=S.proWho;

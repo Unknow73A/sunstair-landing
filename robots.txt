@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /demandes.html
+
+Sitemap: https://unknow73a.github.io/sunstair-landing/sitemap.xml

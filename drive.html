@@ -62,10 +62,13 @@ iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 <meta property="og:site_name" content="SunStair">
 <meta property="og:title" content="SunStair Drive : le drive de votre quartier">
 <meta property="og:description" content="Vos clients font leurs courses sur leur téléphone et passent prendre leurs sacs prêts. Pour les supérettes, épiceries et primeurs. Sans commission.">
-<meta property="og:image" content="https://sunstair.fr/apercu-drive.png">
+<meta property="og:image" content="https://unknow73a.github.io/sunstair-landing/apercu-drive.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://unknow73a.github.io/sunstair-landing/drive.html">
+<link rel="canonical" href="https://unknow73a.github.io/sunstair-landing/drive.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "SunStair", "url": "https://unknow73a.github.io/sunstair-landing/", "logo": "https://unknow73a.github.io/sunstair-landing/icon-512.png", "image": "https://unknow73a.github.io/sunstair-landing/apercu-drive.png", "description": "Vos clients font leurs courses sur leur téléphone et passent prendre leurs sacs prêts. Pour les supérettes, épiceries et primeurs. Sans commission.", "areaServed": [{"@type": "City", "name": "Annecy"}, {"@type": "City", "name": "Aix-les-Bains"}, {"@type": "City", "name": "Chambéry"}], "knowsLanguage": "fr"}</script>
 <style id="lisible">.tarif-barre,.tc s{color:#5C5C5C !important}</style>
 <style id="design2">
 .saut{position:absolute;left:12px;top:-60px;z-index:100;background:#101010;color:#fff;padding:12px 16px;border-radius:8px;font-weight:700;text-decoration:none}.saut:focus{top:12px}
@@ -201,7 +204,7 @@ main .k{font-size:15px}
 <div id="choix-app" role="group" aria-label="Voir la démo sur" hidden style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:8px 0 14px"><span style="font-size:14px;font-weight:600;color:#3D3D3D">Voir la démo sur :</span><div style="display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:#FFFFFF;border:1px solid #D6D6D6"><button type="button" data-app="tel" aria-pressed="false" class="app-b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2"/></svg>Mobile</button><button type="button" data-app="pli" aria-pressed="false" class="app-b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM12 4v16"/></svg>Pliant</button><button type="button" data-app="tab" aria-pressed="false" class="app-b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4zM11 18h2"/></svg>Tablette</button><button type="button" data-app="pc" aria-pressed="false" class="app-b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>PC</button></div></div>
 </div><div class="d3-c"><div class="d3-tabs" role="tablist" aria-label="Partie de la démo"><button type="button" role="tab" data-d3="cli" aria-selected="true">Appli du client</button><button type="button" role="tab" data-d3="eq" aria-selected="false">Espace de l’équipe</button></div>
 <p id="demo-ko">La démo ne peut pas s’ouvrir ici : ce navigateur bloque la mémoire locale dont elle a besoin.</p><div class="cap">L’appli de vos clients<small>Ajoutez des produits, choisissez un créneau, envoyez.</small></div>
-<div class="phone" id="phone"><div class="barre" aria-hidden="true"><span></span><span></span><span></span><b id="barre-nom">epicerie-atlas.fr</b></div><iframe id="fc" title="Appli client de démo" src="app.html"></iframe></div>
+<div class="phone" id="phone"><div class="barre" aria-hidden="true"><span></span><span></span><span></span><b id="barre-nom">epicerie-atlas.fr</b></div><iframe id="fc" title="Appli client de démo" src="about:blank"></iframe></div>
 
 <div class="cap" id="cap-tab"><span id="cap-t">La tablette de votre équipe</span><small>La commande arrive ici. Passez-la « En préparation », puis « Prête ».</small></div>
 <div class="tablet wait" id="tablet"><iframe id="fm" title="Espace commerçant de démo" src="about:blank"></iframe><div class="voile" aria-hidden="true">Ouverture de l’espace de l’équipe…</div></div>
@@ -247,7 +250,6 @@ main .k{font-size:15px}
 <span>contact@sunstair.fr · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a></span>
 <span style="flex-basis:100%;font-size:13px">Écrans : magasin de démonstration, données d’exemple.</span>
 </div></footer>
-<script src="atlas-seed.js"></script>
 <script>
 const KEY='sunstep-demo-v2';var vue='';const sleep=t=>new Promise(r=>setTimeout(r,t));
 // magasin fictif, recréé à chaque visite
@@ -255,7 +257,11 @@ const KEY='sunstep-demo-v2';var vue='';const sleep=t=>new Promise(r=>setTimeout(
 const fc=document.getElementById('fc'),fm=document.getElementById('fm');
 let ready=0;
 function libre(f){try{if(f===fc)f.contentDocument.body.classList.toggle('appmode',vue==='pc');const st=f.contentDocument.createElement('style');st.textContent='.ph .scr,#pro2 .pbd,#pro2[data-l12] .pbd{overscroll-behavior:auto!important}html,body{overscroll-behavior:auto!important}html body #cuL#cuL#cuL,html body #cuR#cuR#cuR,html body #bar#bar{display:none!important}html body.appmode #stage#stage#stage{display:block!important;padding:0!important}html body.appmode #ph#ph#ph{width:100%!important;height:100vh!important;max-height:none!important;min-height:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}';f.contentDocument.head.appendChild(st)}catch(e){}}
-fc.addEventListener('load',()=>{libre(fc);const W=fc.contentWindow;try{localStorage.setItem('sunstair-t','1')}catch(e){document.getElementById('demo-ko').style.display='block';return}
+// la démo ne se charge qu'à l'approche de « Essayez par vous-même » (page plus légère au départ)
+let demoGo=false;function demarrer(){if(demoGo)return;demoGo=true;const sc=document.createElement('script');sc.src='atlas-seed.js';sc.onload=sc.onerror=()=>{fc.src='app.html'};document.body.appendChild(sc)}
+if('IntersectionObserver' in window){const io0=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io0.disconnect();demarrer()}},{rootMargin:'900px 0px'});io0.observe(document.getElementById('essayer'))}else demarrer();
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-vers="essayer"],a[href="#essayer"],a[href="#contenu"]'))demarrer()},true);
+fc.addEventListener('load',()=>{if(!fc.src||fc.src.endsWith('about:blank'))return;libre(fc);const W=fc.contentWindow;try{localStorage.setItem('sunstair-t','1')}catch(e){document.getElementById('demo-ko').style.display='block';return}
   if(!localStorage.getItem('sunstair-drive-seed5')){const d=W.newDemo('magasin');d.srv={mode:'essai'};d.th='montagne';const A=JSON.parse(JSON.stringify(ATLAS));A.items.forEach(x=>{if(/Ras el|Figues|Thé vert/.test(x.n)){x.old=x.p;x.p=Math.round(x.p*80)/100}});d.hours=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'].map(j=>[j,'9 h – 20 h']);d.sms={on:true,alert:false};Object.assign(d,{name:A.name,kind:A.kind,cats:A.cats,items:A.items,photos:A.photos,logo:A.logo,sub:'Retrait au comptoir ou sur une place drive',live:'Drive : vos courses prêtes en 2 h',ev:'Promo de la semaine · −20 % sur le ras el hanout, les figues et le thé vert'});
     localStorage.setItem(KEY,JSON.stringify({cur:d.id,demos:{[d.id]:d},bar:false}));localStorage.setItem('sunstair-drive-seed5','1');W.location.reload();return}
   ready|=1;if(fm.src==='about:blank')fm.src='app.html#commerce';fit()});
