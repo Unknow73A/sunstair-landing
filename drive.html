@@ -267,24 +267,25 @@ fc.addEventListener('load',()=>{if(!fc.src||fc.src.endsWith('about:blank'))retur
   ready|=1;if(fm.src==='about:blank')fm.src='app.html#commerce';fit()});
 fm.addEventListener('load',()=>{if(fm.src.endsWith('about:blank'))return;libre(fm);const TB=document.getElementById('tablet');TB.classList.add('wait');ready|=2;
   // ouverture directe de l'espace drive (gérant de démo)
-  (async()=>{const doc=()=>fm.contentDocument;await sleep(900);
-    if(!doc().body.classList.contains('pro2')){const p=doc().getElementById('bPro');p&&p.click();await sleep(900)}
-    for(let t=0;t<5;t++){const who=()=>/Qui êtes-vous/.test(doc().body.innerText);
-      const m=[...doc().querySelectorAll('#pro2 button')].find(x=>/Marc/.test(x.textContent));if(m){m.click();await sleep(300)}
-      for(const c of '1234'){const k=[...doc().querySelectorAll('#pro2 button')].find(x=>x.textContent.trim()===c);k&&k.click();await sleep(90)}
-      await sleep(700);if(!who()&&doc().querySelector('#pro2 .ptabs'))break}TB.classList.remove('wait');if(document.querySelector('#essayer .w.d3'))prep()})()});
+  (async()=>{await connecter(fm,'Marc','1234');TB.classList.remove('wait');if(document.querySelector('#essayer .w.d3'))prep()})()});
+// connexion automatique d'un écran de l'espace commerçant : on attend chaque écran au lieu de délais fixes
+async function until(f,ms){const t=Date.now();while(Date.now()-t<ms){try{if(f())return true}catch(e){}await sleep(50)}return false}
+async function connecter(fr,nom,code){const doc=()=>fr.contentDocument,tabs=()=>doc().querySelector('#pro2 .ptabs'),
+    bt=t=>[...doc().querySelectorAll('#pro2 button')].find(x=>t instanceof RegExp?t.test(x.textContent):x.textContent.trim()===t);
+  await until(()=>doc().body&&(doc().body.classList.contains('pro2')||doc().getElementById('bPro')),4000);
+  if(!doc().body.classList.contains('pro2')){const p=doc().getElementById('bPro');p&&p.click();await until(()=>doc().querySelector('#pro2 button'),3000)}
+  const qui=()=>new RegExp(nom).test((doc().querySelector('#pro2 .ptabs')?doc().querySelector('#pro2').innerText:'').slice(0,200));
+  if(tabs()&&!qui()){const lo=doc().querySelector('#pro2 [data-pa="logout"]');if(lo){lo.click();await until(()=>!tabs()&&bt(new RegExp(nom)),2000)}}
+  for(let t=0;t<4&&!(tabs()&&qui());t++){const m=bt(new RegExp(nom));if(m){m.click();await until(()=>bt(code[0]),1500)}
+    for(const c of code){const k=bt(c);k&&k.click();await sleep(60)}
+    await until(()=>tabs()&&qui(),2500)}}
 
 // préparateur de commande (PC, colonne de droite)
 const fp=document.getElementById('fp');
 function prep(){if(fp.getAttribute('src')||!(ready&2))return;document.getElementById('prep-tel').classList.add('wait');fp.src='app.html#commerce'}
-fp.addEventListener('load',()=>{if(!fp.getAttribute('src'))return;libre(fp);(async()=>{const doc=()=>fp.contentDocument;await sleep(900);
-  if(!doc().body.classList.contains('pro2')){const p=doc().getElementById('bPro');p&&p.click();await sleep(900)}
-  {const lo=doc().querySelector('#pro2 [data-pa="logout"]');if(lo&&!/Sam/.test(doc().querySelector('#pro2').innerText.slice(0,200))){lo.click();await sleep(400)}}
-  for(let t=0;t<5;t++){const who=()=>/Qui êtes-vous/.test(doc().body.innerText);
-    const m=[...doc().querySelectorAll('#pro2 button')].find(x=>/Sam/.test(x.textContent));if(m){m.click();await sleep(300)}
-    for(const c of '2222'){const k=[...doc().querySelectorAll('#pro2 button')].find(x=>x.textContent.trim()===c);k&&k.click();await sleep(90)}
-    await sleep(700);if(!who()&&doc().querySelector('#pro2 .ptabs'))break}
-  const cu=doc().querySelector('#pro2 [data-ptab2="cui"]');cu&&cu.click();await sleep(300);
+fp.addEventListener('load',()=>{if(!fp.getAttribute('src'))return;libre(fp);(async()=>{const doc=()=>fp.contentDocument;
+  await connecter(fp,'Sam','2222');
+  const cu=doc().querySelector('#pro2 [data-ptab2="cui"]');cu&&cu.click();await sleep(150);
   document.getElementById('prep-tel').classList.remove('wait')})()});
 // ouverture animée de l'appli, comme sur la page restaurant
 const ACC={montagne:'#2f5d3a',lac:'#1c6aa3',moderne:'#b4502c',familial:'#d8452f'};
