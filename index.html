@@ -177,7 +177,7 @@
 .ftract-ardoise span,.ftract-ardoise b{text-shadow:0 0 2px rgba(255,255,255,.18) !important}
 .ftract-ardoise .ft-pied span,.ftract-ardoise .ft-pied b{text-shadow:none !important;color:#EDEAE2}
 </style>
-</head>
+<link rel="stylesheet" href="experience.css"><script defer src="experience.js"></script></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="craie" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.3 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
 <template id="dc-tpl">
 <helmet>
@@ -601,7 +601,7 @@ html{scroll-behavior:smooth}
 <a href="#tracts" style="text-decoration: none">Formules et tracts</a>
 <a href="#habitues" style="text-decoration: none">Vos habitués</a>
 <a href="#pilote" style="text-decoration: none">Programme pilote</a>
-<a href="#faq" style="text-decoration: none">Questions</a>
+<a href="#ss-outils" style="text-decoration: none">Outils & tarifs</a><a href="#faq" style="text-decoration: none">Questions</a>
 </nav>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><div class="sw" role="group" aria-label="Type de commerce"><span class="on" aria-current="page">Restaurant</span><a href="drive.html">Magasin</a></div><a href="#inscription" style="background: {{accent}}; color: {{accentTexte}}; font-weight: 600; font-size: 15px; text-decoration: none; padding: 11px 18px; border-radius: 8px">Être rappelé</a></div>
 </div>
@@ -673,7 +673,7 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<section id="demo" style="background: #F2F2F2; padding: 64px 24px 72px">
+<ss-experience part="guide" sector="restaurant"></ss-experience><section id="demo" style="background: #F2F2F2; padding: 64px 24px 72px">
 <div class="{{demoClasse}}" style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px">
 <div class="d3-titre" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
 <h2 style="margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.05; letter-spacing: -0.03em">Essayez par vous-même</h2>
@@ -1611,7 +1611,7 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<section id="pilote" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<ss-experience id="ss-outils" part="tools" sector="restaurant"></ss-experience><section id="pilote" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 740px">
 <span style="font-size: 15px; font-weight: 600; color: #5C5C5C">Le programme pilote</span>
 <h2 style="margin: 0; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.03em">30 jours pour voir, avec vos vrais clients.</h2>
@@ -1655,7 +1655,7 @@ html{scroll-behavior:smooth}
 </div>
 <div class="tarifs-plus">
 <p><b>Offert aux pilotes :</b> la mise en place pendant l'essai, et le kit buzzer de cuisine (Commande et Complet).</p>
-<p><b>Sans engagement :</b> après l'essai, l'abonnement mensuel est majoré de 20 % (85 € ou 155 € par mois), résiliable chaque mois.</p>
+<p><b>Sans engagement :</b> après l'essai, l'abonnement passe à 85 € ou 155 € par mois, résiliable chaque mois.</p>
 <p><b>Sans frais de création :</b> tout au mois, 159 € (Commande) ou 259 € (Complet), avec 24 mois d'engagement.</p>
 <p><b>La formule Vitrine</b> (carte en ligne sans commande, 990 € + 29 €/mois) reste disponible hors programme pilote : le pilote mesure des commandes, il commence donc à Commande à emporter.</p>
 <p><b>Options :</b> paiement en ligne 149 € · module Cuisine 19 €/mois (inclus dans Complet) · Tractéo 15 €/mois · livraison 290 € + 39 €/mois · App Store 290 € · séance photo 150 € · langue en plus 90 €.</p>
@@ -1665,7 +1665,7 @@ html{scroll-behavior:smooth}
 <div style="border: 1px solid #E5E5E5; border-left: 6px solid {{accent}}; border-radius: 16px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center">
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 15px; font-weight: 600; color: #5C5C5C">Notre garantie</span>
-<h3 style="margin: 0; font-weight: 800; font-size: clamp(26px, 3vw, 34px); line-height: 1.08; letter-spacing: -0.03em">Pas de résultat, pas de facture.</h3>
+<h3 style="margin: 0; font-weight: 800; font-size: clamp(26px, 3vw, 34px); line-height: 1.08; letter-spacing: -0.03em">Moins de 30 commandes ? Premier mois offert.</h3>
 </div>
 <div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35">Si votre appli reçoit moins de 30 commandes pendant les 30 jours du pilote, vous ne payez pas votre premier mois d'abonnement.</p>
@@ -1674,7 +1674,7 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<section id="faq" style="background: #F2F2F2; padding: 96px 24px">
+<ss-experience id="ss-pacte" part="trust" sector="restaurant"></ss-experience><section id="faq" style="background: #F2F2F2; padding: 96px 24px">
 <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 0">
 <h2 style="margin: 0 0 24px; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.03em">Questions fréquentes</h2>
 <sc-for list="{{faq}}" as="q" hint-placeholder-count="6">
@@ -1699,7 +1699,7 @@ html{scroll-behavior:smooth}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Téléphone
 <input type="tel" name="telephone" autocomplete="tel" inputmode="tel" required placeholder="06 …" style="padding: 14px 16px; border-radius: 8px; border: 1px solid #3A3A3A; background: #1F1F1F; color: #FFFFFF; font-size: 16px">
 </label>
-<button type="button" data-lead-send style="margin-top: 6px; border: 0; cursor: pointer; background: {{accent}}; color: {{accentTexte}}; font-weight: 700; font-size: 17px; padding: 16px 24px; border-radius: 8px">Être rappelé pour une démo</button>
+<button type="submit" data-lead-send style="margin-top: 6px; border: 0; cursor: pointer; background: {{accent}}; color: {{accentTexte}}; font-weight: 700; font-size: 17px; padding: 16px 24px; border-radius: 8px">Être rappelé pour une démo</button>
 <span style="font-size: 13px; color: #BDBDBD">Votre numéro sert seulement à vous rappeler. Il n'est ni revendu ni partagé. Vous pouvez demander sa suppression à tout moment.</span>
 </form>
 </div>
@@ -2693,7 +2693,7 @@ faq: [
 { q: 'Mes clients doivent-ils télécharger une appli ?', r: "Non. Votre appli existe en version web, toujours en ligne : un scan du QR code l'ouvre aussitôt, sans rien installer, et on peut la garder sur l'écran d'accueil. Pour ceux qui préfèrent les stores, les liens App Store et Google Play sont en bas de la page Infos de l'appli (Google Play inclus dans Complet, App Store en option)." },
 { q: "Comment mes clients vont-ils savoir que l'appli existe ?", r: "C'est le cœur du pilote : QR code en vitrine et au comptoir, flyer dans chaque sac, fiche Google reliée, premier tampon offert. On le met en place ensemble." },
 { q: 'Je dois acheter du matériel ?', r: "Une tablette au comptoir suffit, souvent celle que vous avez déjà. Le buzzer de cuisine est en option (kit à 69 €) : il est offert aux restaurants pilotes." },
-{ q: 'Combien ça coûte après le pilote ?', r: "Les tarifs pilotes sont affichés plus haut : la création à moitié prix, puis l'abonnement mensuel, avec 12 mois d'engagement, ou sans engagement avec un abonnement majoré de 20 %. Si vous arrêtez au bout des 30 jours d'essai, vous ne payez rien." },
+{ q: 'Combien ça coûte après le pilote ?', r: "Les tarifs pilotes sont affichés plus haut : la création à moitié prix, puis l'abonnement mensuel, avec 12 mois d'engagement, ou sans engagement avec un abonnement mensuel plus élevé (prix exacts dans les formules). Si vous arrêtez au bout des 30 jours d'essai, vous ne payez rien." },
 { q: 'Je garde Uber Eats ou Deliveroo ?', r: "Oui, si vous le voulez. L'idée est de faire passer vos habitués en direct, pas de tout couper." },
 { q: 'Et si ça ne marche pas chez moi ?', r: 'Vous arrêtez au bout des 30 jours, sans rien devoir. Le bilan vous servira quand même.' },
 { q: 'À qui sont les données de mes clients ?', r: "À vous. Elles ne sont ni revendues ni utilisées pour autre chose que vos commandes." }

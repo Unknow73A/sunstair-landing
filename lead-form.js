@@ -13,13 +13,13 @@ function toast(txt,ok){
 }
 function id(){ var a=new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join(''); }
 var occupe=false;
-document.addEventListener('click',function(e){
-  var b=e.target&&e.target.closest?e.target.closest('[data-lead-send]'):null; if(!b)return;
-  var f=b.closest('form'); if(!f)return; e.preventDefault(); if(occupe)return;
+function envoyer(f){
+  var b=f.querySelector('[data-lead-send]'); if(!b||occupe)return;
   var ins=f.querySelectorAll('input'), nom=(ins[0].value||'').trim(), tel=(ins[1].value||'').trim();
   if(nom.length<2){ toast('Indiquez le nom de votre commerce.',false); ins[0].focus(); return; }
   var chiffres=tel.replace(/[^0-9]/g,'');
   if(!/^\+?[0-9 .\-()]{9,22}$/.test(tel)||chiffres.length<9||chiffres.length>15){ toast('Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.',false); ins[1].focus(); return; }
+  if(document.documentElement.hasAttribute('data-prototype')){ ins[0].value=''; ins[1].value=''; toast('Prototype : rien n’est envoyé ni enregistré. Utilisez seulement des données fictives.',true); return; }
   occupe=true; var lib=b.textContent; b.textContent='Envoi…'; b.disabled=true;
   db().then(function(d){
     if(!d)throw new Error('indisponible');
@@ -28,9 +28,9 @@ document.addEventListener('click',function(e){
     ins[0].value=''; ins[1].value='';
     toast('Merci ! Votre demande est bien reçue. Je vous rappelle sous 48 h ouvrées.',true);
   }).catch(function(){
-    toast('L’envoi n’a pas marché depuis cette page. Appelez ou écrivez sur WhatsApp au numéro indiqué juste au-dessus.',false);
+    toast('L’envoi n’a pas marché. Réessayez dans quelques minutes.',false);
   }).then(function(){ occupe=false; b.textContent=lib; b.disabled=false; });
-});
+}
 /* accès discret à la liste : 5 appuis rapides sur le logo SunStair */
 var taps=[];
 document.addEventListener('click',function(e){
@@ -38,5 +38,5 @@ document.addEventListener('click',function(e){
   var n=Date.now(); taps=taps.filter(function(x){return n-x<4000}); taps.push(n);
   if(taps.length>=5){ taps=[]; e.preventDefault(); location.href='demandes.html'; }
 },true);
-document.addEventListener('submit',function(e){ if(e.target&&e.target.hasAttribute&&e.target.hasAttribute('data-lead'))e.preventDefault(); },true);
+document.addEventListener('submit',function(e){ var f=e.target; if(!(f&&f.hasAttribute&&f.hasAttribute('data-lead')))return; e.preventDefault(); envoyer(f); },true);
 })();
