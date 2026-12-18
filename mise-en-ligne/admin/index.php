@@ -10,13 +10,23 @@ $msg = '';
 
 /* ---------- Création du mot de passe (première visite) ---------- */
 if (!file_exists(F_MDP)) {
-  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  /* Sans code d'installation déposé par FTP, personne ne peut créer le mot de passe. */
+  $code = is_file(F_CODE) ? trim((string)file_get_contents(F_CODE)) : '';
+  if (strlen($code) < 16) {
+    entete('Installation verrouillée');
+    echo '<div class="carte"><p>Pour créer le mot de passe, déposez d’abord par FTP un fichier <b>code-installation.txt</b> dans le dossier privé <b>sunstair-admin</b> (à côté de public_html). Écrivez dedans un code d’au moins 16 caractères, puis rechargez cette page.</p></div>';
+    pied(); exit;
+  }
+  if ($_SERVER['REQUEST_METHOD'] === 'POST' && attente()) { $msg = 'Trop d’essais. Réessayez dans quelques minutes.'; }
+  elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verif_csrf();
     $a = (string)($_POST['mdp'] ?? ''); $b = (string)($_POST['mdp2'] ?? '');
-    if (mb_strlen($a) < 10) $msg = 'Le mot de passe doit faire au moins 10 caractères.';
+    if (!hash_equals($code, trim((string)($_POST['code'] ?? '')))) { echec(); $msg = 'Code d’installation incorrect.'; }
+    elseif (mb_strlen($a) < 10) $msg = 'Le mot de passe doit faire au moins 10 caractères.';
     elseif ($a !== $b) $msg = 'Les deux mots de passe ne sont pas identiques.';
     else {
       ecrire(F_MDP, "<?php return " . var_export(password_hash($a, PASSWORD_DEFAULT), true) . ";\n");
+      @unlink(F_CODE);
       session_regenerate_id(true); $_SESSION['ok'] = true;
       aller('accueil', 'Mot de passe créé. Bienvenue.');
     }
@@ -24,7 +34,7 @@ if (!file_exists(F_MDP)) {
   entete('Créer votre mot de passe');
   echo '<div class="carte"><p>Première visite : choisissez le mot de passe de votre espace. Faites-le tout de suite après la mise en ligne.</p>';
   if ($msg) echo '<p class="err">' . h($msg) . '</p>';
-  echo '<form method="post">' . csrf() . '<label>Mot de passe (10 caractères minimum)<input type="password" name="mdp" autocomplete="new-password" required minlength="10"></label>
+  echo '<form method="post">' . csrf() . '<label>Code d’installation (celui du fichier déposé par FTP)<input type="password" name="code" autocomplete="off" required></label><label>Mot de passe (10 caractères minimum)<input type="password" name="mdp" autocomplete="new-password" required minlength="10"></label>
   <label>Le même, une deuxième fois<input type="password" name="mdp2" autocomplete="new-password" required minlength="10"></label>
   <button class="b1">Créer le mot de passe</button></form></div>';
   pied(); exit;

@@ -601,7 +601,7 @@ html{scroll-behavior:smooth}
 <a href="#tracts" style="text-decoration: none">Formules et tracts</a>
 <a href="#habitues" style="text-decoration: none">Vos habitués</a>
 <a href="#pilote" style="text-decoration: none">Programme pilote</a>
-<a href="#ss-outils" style="text-decoration: none">Outils & tarifs</a><a href="#faq" style="text-decoration: none">Questions</a>
+<a href="outils.html" style="text-decoration: none">Outils & tarifs</a><a href="#faq" style="text-decoration: none">Questions</a>
 </nav>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><div class="sw" role="group" aria-label="Type de commerce"><span class="on" aria-current="page">Restaurant</span><a href="drive.html">Magasin</a></div><a href="#inscription" style="background: {{accent}}; color: {{accentTexte}}; font-weight: 600; font-size: 15px; text-decoration: none; padding: 11px 18px; border-radius: 8px">Être rappelé</a></div>
 </div>
@@ -1611,7 +1611,7 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<ss-experience id="ss-outils" part="tools" sector="restaurant"></ss-experience><section id="pilote" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<section id="ss-outils" class="ss-teaser-zone" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 0"><a class="ss-teaser" href="outils.html"><span class="ss-tk">Outils &amp; tarifs</span><span class="ss-tt">Comparez les formules et estimez votre coût.</span><span class="ss-tx">Diagnostic, simulateur, comparateur et estimation à imprimer. Rien n’est envoyé.</span><span class="ss-tb">Ouvrir les outils →</span></a></section><section id="pilote" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 740px">
 <span style="font-size: 15px; font-weight: 600; color: #5C5C5C">Le programme pilote</span>
 <h2 style="margin: 0; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.03em">30 jours pour voir, avec vos vrais clients.</h2>
@@ -1674,7 +1674,7 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<ss-experience id="ss-pacte" part="trust" sector="restaurant"></ss-experience><section id="faq" style="background: #F2F2F2; padding: 96px 24px">
+<section id="faq" style="background: #F2F2F2; padding: 96px 24px">
 <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 0">
 <h2 style="margin: 0 0 24px; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.03em">Questions fréquentes</h2>
 <sc-for list="{{faq}}" as="q" hint-placeholder-count="6">

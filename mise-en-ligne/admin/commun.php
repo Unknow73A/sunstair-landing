@@ -11,6 +11,8 @@ define('F_DATA', (function () {
   return $ici;
 })());
 define('F_MDP', F_DATA . '/mot-de-passe.php');
+/* Code d'installation : fichier déposé par FTP, jamais en ligne publique. Supprimé après création du mot de passe. */
+define('F_CODE', F_DATA . '/code-installation.txt');
 define('F_BR', F_DATA . '/brouillon.json');
 define('F_PUB', F_DATA . '/publie.json');
 define('F_VERS', F_DATA . '/versions');

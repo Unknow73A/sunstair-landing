@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Outils &amp; tarifs · SunStair</title>
+<meta name="description" content="Comparez les formules SunStair, faites votre diagnostic, simulez l’écart avec les commissions des plateformes et estimez votre coût. Rien n’est envoyé.">
+<link rel="canonical" href="https://unknow73a.github.io/sunstair-landing/outils.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="fonts/index.css" rel="stylesheet"><link rel="stylesheet" href="experience.css"><script defer src="experience.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#101010;background:#fff;line-height:1.5}
+.saut{position:absolute;left:-9999px}.saut:focus{left:12px;top:12px;background:#FFC21A;color:#101010;padding:10px 14px;border-radius:8px;z-index:9}
+.hd{border-bottom:1px solid #E5E5E5}.hd>div{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.hd img{height:36px;display:block}.hd nav{display:flex;flex-wrap:wrap;gap:8px}
+.hd nav a{color:#101010;text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border:1px solid #DDD;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.hd nav a:hover{border-color:#101010}a:focus-visible,button:focus-visible{outline:3px solid #C98A1B;outline-offset:3px}
+.intro{max-width:1200px;margin:0 auto;padding:40px 24px 0}.intro h1{font-size:clamp(32px,4vw,46px);line-height:1.08;letter-spacing:-.03em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.intro p{margin:0 0 18px;color:#3D3D3D;font-size:18px;max-width:680px}
+.sw{display:inline-flex;gap:4px;background:#F2F2F2;border-radius:999px;padding:4px}
+.sw button{border:0;background:transparent;font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;min-height:44px;cursor:pointer;color:#101010}
+.sw button[aria-pressed="true"]{background:#101010;color:#fff}
+.pied{border-top:1px solid #E5E5E5;margin-top:24px}.pied div{max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px;color:#5C5C5C}.pied a{color:#101010}
+</style></head><body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="hd"><div><a href="index.html" aria-label="SunStair, accueil"><img src="logo.svg" alt="SunStair" width="113" height="36"></a>
+<nav aria-label="Pages"><a href="index.html">Restaurant</a><a href="drive.html">Magasin</a><a id="rappel" href="index.html#inscription">Être rappelé</a></nav></div></header>
+<main id="contenu">
+<div class="intro"><h1>Outils &amp; tarifs</h1><p>Comparez les formules, faites le point sur ce que vous avez déjà et estimez votre coût. Rien de ce que vous tapez n’est envoyé.</p>
+<div class="sw" role="group" aria-label="Votre commerce"><button type="button" data-s="restaurant" aria-pressed="true">Restaurant</button><button type="button" data-s="drive" aria-pressed="false">Magasin</button></div></div>
+<div id="zone"></div>
+</main>
+<footer class="pied"><div><span>SunStair · Applis de commande pour commerces de proximité · Entreprise individuelle · SIRET [À COMPLÉTER]</span>
+<span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a></span></div></footer>
+<script>
+(function(){
+  var zone=document.getElementById('zone');
+  function montrer(s){
+    if(s!=='drive')s='restaurant';
+    zone.textContent='';
+    ['tools','trust'].forEach(function(p){var e=document.createElement('ss-experience');e.setAttribute('part',p);e.setAttribute('sector',s);zone.appendChild(e)});
+    document.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.s===s))});
+    document.getElementById('rappel').href=(s==='drive'?'drive.html':'index.html')+'#inscription';
+    var u=new URL(location.href);if(s==='drive')u.searchParams.set('s','drive');else u.searchParams.delete('s');history.replaceState(null,'',u);
+  }
+  document.querySelectorAll('.sw button').forEach(function(b){b.onclick=function(){montrer(b.dataset.s)}});
+  montrer(new URLSearchParams(location.search).get('s'));
+})();
+</script>
+<script src="cookies-popup.js" defer></script>
+</body></html>

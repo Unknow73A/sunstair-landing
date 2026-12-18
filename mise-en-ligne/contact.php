@@ -32,7 +32,9 @@ if (count($t) >= 5) { http_response_code(429); exit('{"ok":false}'); }
 $t[] = time(); @file_put_contents($ipf, implode("\n", $t));
 
 // copie de secours hors du dossier public
-$ligne = [date('c'), $type, $nom, $tel];
+// une cellule qui commence par = + - @ (ou tabulation) deviendrait une formule dans un tableur
+$neutre = fn(string $v): string => preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v;
+$ligne = [date('c'), $type, $neutre($nom), $neutre($tel)];
 $f = fopen($dir . '/demandes.csv', 'a'); if ($f) { fputcsv($f, $ligne, ';'); fclose($f); }
 
 $sujet = '=?UTF-8?B?' . base64_encode('Nouvelle demande SunStair : ' . $nom) . '?=';
